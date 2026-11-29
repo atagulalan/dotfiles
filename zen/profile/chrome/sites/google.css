@@ -30,7 +30,64 @@
     box-shadow: none !important;
   }
   html body :is(.aajZCb, .UUbT9, .erkvQe):not(#_) * { border-color: transparent !important; }
+  /* ETKİ: Öneri listesinde seçili/hover satır gri (#42444d) yerine #161616; sağdaki
+           'Kullanıcılar bunları da sordu' hapları #161616 + #333, hover/seçili turuncu.
+     KANCA: KIRILGAN li.sbct (satır) .sbhl (seçili) .yMAEcf (hap).
+     KIRILIRSA: bidi.py ile listeyi açıp gri tarayıcıyı çalıştır (BAKIM.md). */
+  /* .sbhl = klavye/hover ile seçili öğe (satır, varlık kartı li.AB2Fdd) — Google rengi var(--Lm570b) */
+  html body :is(.aajZCb, .UUbT9) .sbhl:not(.yMAEcf):not(#_):not(#_):not(#_):not(#_) { background-color: #161616 !important; }
+  html body li.sbct.yMAEcf:not(#_):not(#_):not(#_):not(#_) {
+    background-color: #161616 !important;
+    border: 1px solid #333333 !important;
+  }
+  html body li.sbct.yMAEcf:not(#_):not(#_):not(#_):not(#_):is(:hover, .sbhl) { background-color: #222222 !important; }
   textarea[name="q"], input[name="q"] { color: #f1f1ef !important; caret-color: #ff3c05 !important; }
+
+  /* ETKİ: Öneri listesi açıkken kutu ile listenin sağ/sol kenarı tam üst üste (2px kayık
+           turuncu çerçeve basamağı yok): ikisi de aynı ebeveynin tam genişliği.
+     KANCA: KIRILGAN .RNNXgb (kutu) + KALICI jsname=UUbT9 (liste sarmalayıcı, .RNNXgb'nin kardeşi).
+     KIRILIRSA: Basamak geri gelirse İncele ile kutu ve listenin genişliğini karşılaştır;
+                listeyi taşıyan absolute sarmalayıcıyı (eskiden .UUbT9) bul, left/right 0 ver. */
+  html body .RNNXgb:not(#_) {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+  html body :is(.UUbT9, [jsname="UUbT9"]):not(#_) {
+    left: 0 !important;
+    right: 0 !important;
+    width: auto !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* ETKİ: Kutudaki 'AI Modu →' butonu: gri hap yerine #161616 yüzey + #333 çerçeve, hover turuncu
+           çerçeve; kutunun etrafındaki gökkuşağı parıltı animasyonu kapalı.
+     KANCA: KALICI jsname=B6rgad (buton), jsname=IVmF1e (parıltı) + KIRILGAN .plR5qb .bvUkz .lTxWLe.
+     NEDEN: Buton form[role=search] içinde → genel 'zemin şeffaf' kuralından hariç; gri, buton
+            içindeki boş .bvUkz katmanının zemininden (var(--XKMDxc)) geliyor.
+     KIRILIRSA: Buton yine griyse İncele → butonun içindeki position:absolute boş div'i bul,
+                onun sınıfını .bvUkz yanına yaz. */
+  html body :is(.plR5qb, button[jsname="B6rgad"]):not(#_) {
+    background: #161616 !important;
+    border: 1px solid #333333 !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+  html body :is(.plR5qb, button[jsname="B6rgad"]):not(#_):hover { background-color: #222222 !important; }
+  html body :is(.plR5qb, button[jsname="B6rgad"]):not(#_):focus-visible { border-color: #ff3c05 !important; }
+  html body :is(.plR5qb, button[jsname="B6rgad"]):not(#_) .bvUkz,
+  html body :is(.plR5qb, button[jsname="B6rgad"]):not(#_) .bvUkz::before {
+    background: transparent !important;
+    background-color: transparent !important;
+    outline: none !important;
+  }
+  html body :is(.plR5qb, button[jsname="B6rgad"]):not(#_) :is(.lTxWLe, .PD3zdc, svg) {
+    color: #f1f1ef !important;
+  }
+  html body :is(.BznTFe, .CcxW7b, [jsname="IVmF1e"]):not(#_) { display: none !important; }
 
   /* ETKİ: google.com ana sayfadaki 'Google'da Ara / Kendimi Şanslı' butonları.
      KANCA: KIRILGAN .FPdoLc .gNO89b .RNmpXc.
@@ -257,11 +314,129 @@
   /* (kapsam tüm body: yükleme iskeletleri ve AI Modu paneli #main dışında render oluyor) */
   body *:not(img, svg, svg *, video, canvas, input, textarea,
     #searchform, #searchform *, form[role="search"], form[role="search"] *, #tw-main *,
-    .PpHF4, .PpHF4 *, .LGKDTe, .LGKDTe *, [aria-current] *, [aria-current]::after,
+    .PpHF4, .PpHF4 *, .LGKDTe, .LGKDTe *, [aria-current] *,
     [role="dialog"], [role="dialog"] *, [role="menu"], [role="menu"] *,
     [role="listbox"], [role="listbox"] *, g-menu, g-menu *, [role="tooltip"], [role="tooltip"] *) {
     background-color: transparent !important;
   }
+  /* DİKKAT: :not() listesine ASLA pseudo-element (::after/::before) yazma — Firefox'ta
+     geçersiz sayılır ve kuralın TAMAMI sessizce yok sayılır (bir ara böyle bozuktu). */
+
+  /* ETKİ: AI Genel Bakış: kaynak kartı #0a0a0a + #333 çerçeve; 'Daha fazla göster' çubuğu
+           opak siyah (altındaki kesik yazıyı örtsün); 'Tümünü göster', 'Daha fazla resim göster',
+           alıntı çipleri (Wikipedia, Reddit…) #161616 + #333, hover zemin #222 (turuncu yok).
+     KANCA: KIRILGAN .lE72Gc (kart) .zNsLfb (çubuk) .N4Jf1d .niO4u.VDgVie .vDOt8c
+            + KALICI aria-label 'İlgili tüm sonuçları' / data-amic.
+     KIRILIRSA: Gri dönerse BAKIM.md'deki 'gri tarayıcı' snippet'ini konsolda çalıştır,
+                listelenen sınıfları buraya yaz. */
+  html body .lE72Gc:not(#_):not(#_):not(#_):not(#_) {
+    background-color: #0a0a0a !important;
+    border: 1px solid #333333 !important;
+  }
+  /* çubuk altındaki yarım satırı kesmek yerine yukarı doğru siyaha sönsün */
+  html body .zNsLfb:not(#_):not(#_):not(#_):not(#_) {
+    background-color: #000000 !important;
+    box-shadow: 0 -28px 24px -4px #000000 !important;
+  }
+  /* AI Bakışı başlığındaki mavi yıldız → turuncu */
+  html body svg.zF5l1e:not(#_):not(#_):not(#_):not(#_), html body svg.zF5l1e:not(#_) * {
+    fill: #ff3c05 !important;
+    color: #ff3c05 !important;
+  }
+  html body :is(.N4Jf1d, [role="button"][aria-label*="lgili tüm sonuç" i], .niO4u.VDgVie, button.vDOt8c, button[data-amic]):not(#_):not(#_):not(#_):not(#_) {
+    background-color: #161616 !important;
+    border: 1px solid #333333 !important;
+    box-sizing: border-box !important;
+  }
+  html body .niO4u.VDgVie:not(#_):not(#_):not(#_):not(#_), html body .niO4u.VDgVie:not(#_):not(#_):not(#_):not(#_) * { color: #f1f1ef !important; }
+  html body :is(.N4Jf1d, [role="button"][aria-label*="lgili tüm sonuç" i], button.vDOt8c, button[data-amic]):not(#_):not(#_):not(#_):not(#_):hover,
+  html body :hover > .niO4u.VDgVie:not(#_):not(#_):not(#_):not(#_) {
+    background-color: #222222 !important;
+  }
+  /* Google'ın kendi hover katmanı (::after yarı saydam) üst üste binmesin */
+  html body .niO4u.VDgVie:not(#_):not(#_):not(#_):not(#_)::after { background: transparent !important; }
+
+  /* ETKİ: AI Genel Bakış'taki vurgulanan satır (kaynağa tıklayınca): mavi yerine koyu turuncu.
+     Google yarı-dolu gradyan + background-size animasyonuyla çiziyor → aynı yapı, sadece renk.
+     KANCA: KIRILGAN .b6AQX + KALICI mark[data-sfc-root].
+     KIRILIRSA: Vurgu mavi dönerse <mark>'ı İncele; gradyan başka katmana geçtiyse oraya taşı. */
+  html body mark:is(.b6AQX, [data-sfc-root]):not(#_):not(#_):not(#_):not(#_) {
+    background-image: linear-gradient(90deg, #a8300a 50%, transparent 50%) !important;
+    color: #f1f1ef !important;
+  }
+
+  /* ETKİ: Resim/video şeritlerinin ileri-geri okları: genel şeffaflaştırma daire zeminini
+           siliyordu → ok resmin üstüne çıplak biniyordu. Opak #0a0a0a + #333, hover turuncu.
+     KANCA: KALICI role=button + aria-label Önceki/Sonraki (Previous/Next) + KIRILGAN .niO4u.KnB5rb (daire).
+     KIRILIRSA: Ok yine çıplaksa butonun içindeki 40x40 daire katmanını İncele, sınıfını ekle. */
+  html body :is([aria-label="Önceki"], [aria-label="Sonraki"], [aria-label="Previous"], [aria-label="Next"], .pQXcHc, .f6oksb)[role="button"]:not(#_):not(#_):not(#_):not(#_) > :is(.niO4u, .KnB5rb) {
+    background-color: #0a0a0a !important;
+    border: 1px solid #333333 !important;
+    box-shadow: none !important;
+    color: #f1f1ef !important;
+  }
+  html body :is([aria-label="Önceki"], [aria-label="Sonraki"], [aria-label="Previous"], [aria-label="Next"], .pQXcHc, .f6oksb)[role="button"]:not(#_):not(#_):not(#_):not(#_):hover > :is(.niO4u, .KnB5rb) {
+    background-color: #161616 !important;
+  }
+
+  /* ETKİ: Sayfa üstü popup katmanı (body > #sZmt3b.OLKT8d): 'Daha fazla' menüsü ve arama kutusu
+           ikon tooltip'leri ('Sesle arama yapın'). Genel şeffaflaştırma bunları da şeffaf yapıyordu →
+           alttaki içerik içinden görünüyordu. Opak #0a0a0a + #333, gölge yok, yazı açık; menü hover zemin #161616 (turuncu yok).
+     KANCA: KALICI-ORTA #sZmt3b / .OLKT8d (katman) + jsname xl07Ob (menü) rlOB5d (tooltip)
+            + KIRILGAN .vH6rvf .KiLHL.
+     KIRILIRSA: (görsel önizleme ⋮ menüsü de jsname=xl07Ob) bidi.py hover ile popup'ı aç, katmandan aşağı inip gölgeli/absolute kutunun sınıfını ekle. */
+  /* jsname=xl07Ob = açılır menü: 'Daha fazla'da panelin kendisi; görsel önizleme ⋮ menüsünde ise
+     butonu da saran kap → orada panel içteki jsname=V68bde (.wqCWQc), kap boyanmaz */
+  html body :is(:is(#sZmt3b, .OLKT8d) :is(.vH6rvf, .KiLHL, [jsname="rlOB5d"]), [jsname="xl07Ob"]:not(:has([jsname="V68bde"])), [jsname="V68bde"], .wqCWQc.H3jD1d):not(#_):not(#_):not(#_):not(#_) {
+    background-color: #0a0a0a !important;
+    border: 1px solid #333333 !important;
+    box-shadow: none !important;
+    color: #f1f1ef !important;
+  }
+  html body :is(#sZmt3b, .OLKT8d) :is(.KiLHL, [jsname="rlOB5d"]):not(#_):not(#_):not(#_):not(#_) * { color: #f1f1ef !important; }
+  html body :is(:is(#sZmt3b, .OLKT8d) .vH6rvf, [jsname="xl07Ob"]:not(:has([jsname="V68bde"])), [jsname="V68bde"], .wqCWQc.H3jD1d):not(#_):not(#_):not(#_):not(#_) :is(a, [role="button"], [role="menuitem"]) { color: #bdbdbb !important; }
+  /* menü öğesi hover: turuncu yazı yok, zemin hafif açılır */
+  html body :is(:is(#sZmt3b, .OLKT8d) .vH6rvf, [jsname="xl07Ob"]:not(:has([jsname="V68bde"])), [jsname="V68bde"], .wqCWQc.H3jD1d):not(#_):not(#_):not(#_):not(#_) :is(a, [role="button"], [role="menuitem"]):hover { background-color: #161616 !important; }
+  html body :is(:is(#sZmt3b, .OLKT8d) .vH6rvf, [jsname="xl07Ob"]:not(:has([jsname="V68bde"])), [jsname="V68bde"], .wqCWQc.H3jD1d):not(#_):not(#_):not(#_):not(#_) :is(a, [role="button"], [role="menuitem"]):hover,
+  html body :is(:is(#sZmt3b, .OLKT8d) .vH6rvf, [jsname="xl07Ob"]:not(:has([jsname="V68bde"])), [jsname="V68bde"], .wqCWQc.H3jD1d):not(#_):not(#_):not(#_):not(#_) :is(a, [role="button"], [role="menuitem"]):hover * { color: #f1f1ef !important; }
+
+  /* ETKİ: Eski tip tooltip (Görseller sekmesi vb.): body'nin doğrudan çocuğu, sınıfsız, tüm stili
+           inline (background #202124, z-index 2000). Şeffaflaşınca alttaki yazı içinden görünüyordu.
+     KANCA: GENEL-KALICI body > div:not([class]) + inline stil parçaları (z-index: 2000, nowrap).
+     KIRILIRSA: bidi.py hover … '<js>' ile tooltip'in style attribute'unu oku, eşleşen parçayı güncelle. */
+  html body > div:not([class]):not([id])[style*="z-index: 2000"][style*="white-space: nowrap"]:not(#_):not(#_):not(#_):not(#_) {
+    background-color: #0a0a0a !important;
+    border: 1px solid #333333 !important;
+    box-shadow: none !important;
+    color: #f1f1ef !important;
+  }
+
+  /* ETKİ: AI Modu 'Soru sorun' kutusundaki + (Dosya ve araç ekleyin) butonu: gri zemin
+           .A918Hf::after'da (#4e5059, Google'da yuvarlak, bizde kare), açık daire ::before hover
+           katmanı. → #161616 + #333, hover #222; daire yok, ortak hover outline'ı yok.
+     KANCA: KIRILGAN .A918Hf (sarmalayıcı) + KALICI aria-label 'Dosya ve araç ekleyin'.
+     KIRILIRSA: bidi.py hover ile butonun atalarında ::after/::before zeminlerini oku. */
+  html body .A918Hf:not(#_):not(#_):not(#_):not(#_)::after {
+    background-color: #161616 !important;
+    border: 1px solid #333333 !important;
+    box-sizing: border-box !important;
+  }
+  html body .A918Hf:not(#_):not(#_):not(#_):not(#_):hover::after { background-color: #222222 !important; }
+  html body .A918Hf:not(#_):not(#_):not(#_):not(#_)::before { background: transparent !important; opacity: 0 !important; }
+  html body .A918Hf:not(#_):not(#_):not(#_):not(#_) :is(button, [aria-label*="Dosya ve araç ekleyin" i]) {
+    outline: none !important;
+  }
+  html body :is(button, [role="button"])[aria-label*="Dosya ve araç ekleyin" i]:not(#_):not(#_):not(#_):not(#_)::before {
+    background: transparent !important;
+    opacity: 0 !important;
+  }
+  /* Aynı kutudaki diğer ikon butonları (Mikrofon, gönder…): ortak sınıf button.uMMzHc.
+     Yuvarlak ::before hover katmanı + ortak kare outline yerine: hover'da kare #222 zemin. */
+  html body button.uMMzHc:not(#_):not(#_):not(#_):not(#_)::before { background: transparent !important; opacity: 0 !important; }
+  html body button.uMMzHc:not(#_):not(#_):not(#_):not(#_) { outline: none !important; }
+  html body button.uMMzHc:not(.A918Hf *):not(#_):not(#_):not(#_):not(#_):hover { background-color: #222222 !important; }
+  html body button.uMMzHc:not(#_):not(#_):not(#_):not(#_):focus-visible { outline: 1px solid #ff3c05 !important; outline-offset: -1px !important; }
+
   /* Yükleme iskeleti (boş, animasyonlu gradyan çubuklar): görünmesin.
      Inline background-image taşıyan küçük resim div'leri hariç. */
   body :empty:not(img, svg, svg *, video, canvas, input, textarea, br, hr,
@@ -417,7 +592,8 @@
   html body *:not(#bres *, #tw-main *)::before, html body *:not(#bres *, #tw-main *)::after {
     border-color: transparent !important;
   }
-  #rhs, #rhs > *, #center_col, #rcnt > * {
+  /* #jOAHU: yeni sağ bilgi paneli kabı (Hakkında) — solunda ayraç çizgisi vardı */
+  #rhs, #rhs > *, #jOAHU, #center_col, #rcnt > * {
     border-left-color: transparent !important;
     border-right-color: transparent !important;
   }
@@ -481,6 +657,17 @@
   img[src*="googleusercontent.com/a/"], img[src*="googleusercontent.com/a-/"],
   :is(a, [role="button"]):is([aria-label*="Google Hesab" i], [aria-label*="Google Account" i], [href*="accounts.google.com"]) :is(img, svg) {
     border-radius: 50% !important;
+  }
+}
+
+/* ETKİ: Kaydırınca üstte sabit duran çubuklar (arama kutusu şeridi + Görseller filtre çipleri):
+         opak siyah zemin (altındaki resimler içinden görünmesin), gölge yok.
+   KANCA: KALICI #searchform.minidiv + KIRILGAN .rfiSsc (çip çubuğu, position:fixed).
+   KIRILIRSA: bidi.py ile position:fixed/sticky + top<150 öğeleri listele, sınıfını yaz. */
+@-moz-document regexp("https://www\\.google\\.com(\\.tr)?/(search|webhp)?([?#].*)?") {
+  html body :is(.rfiSsc, #searchform.minidiv, .minidiv):not(#_) {
+    background-color: #000000 !important;
+    box-shadow: none !important;
   }
 }
 

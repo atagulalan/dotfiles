@@ -51,3 +51,27 @@ Palet: bg `#000` · yüzey `#0a0a0a` / `#161616` · kenarlık `#333` (silik `#20
   "You:" / "Siz:" etiketi dil değişirse giden balon kuralı kırılır.
 - ChatGPT: CSS-module sınıfları (`LeftPanel-e8ghK3` gibi son eki değişir) → `[class*="LeftPanel"]` ile tutuldu.
 - YouTube: eski `yt-spec-button-shape-next--tonal` ↔ yeni `ytSpecButtonShapeNextTonal` ikisi de yazıldı.
+
+## Gri tarayıcı (konsol snippet'i)
+
+Sayfadaki (shadow DOM dahil) gri zeminli/gradyanlı/pseudo-katmanlı her öğeyi sınıf, rol, data-*
+ve 4 üst atasıyla listeler, sonucu panoya kopyalar. Bir yer griyse önce bunu çalıştır.
+
+```js
+copy((()=>{const out=[],gray=s=>{const m=s.match(/rgba?\(([^)]+)\)/);if(!m)return 0;const[r,g,b,a=1]=m[1].split(/[\s,/]+/).map(Number);return a>.5&&Math.max(r,g,b)-Math.min(r,g,b)<=24&&Math.max(r,g,b)>12&&Math.max(r,g,b)<90},d=e=>`${e.tagName.toLowerCase()}${e.id?'#'+e.id:''}.${[...e.classList].join('.')} role=${e.getAttribute('role')} jsname=${e.getAttribute('jsname')} [${[...e.attributes].filter(x=>/^(data-|aria-)/.test(x.name)).map(x=>x.name+'='+x.value.slice(0,25)).join(' ')}]`;const walk=(root,sh)=>root.querySelectorAll('*').forEach(e=>{if(e.shadowRoot)walk(e.shadowRoot,1);const r=e.getBoundingClientRect();if(r.width<40||r.height<20)return;const c=getComputedStyle(e),hits=[];if(gray(c.backgroundColor))hits.push('bg='+c.backgroundColor);if(/gradient/.test(c.backgroundImage))hits.push('img='+c.backgroundImage.slice(0,80));for(const p of['::before','::after']){const q=getComputedStyle(e,p);if(q.content!=='none'&&gray(q.backgroundColor))hits.push(p+'='+q.backgroundColor)}if(hits.length){const anc=[];let x=e.parentElement;for(let i=0;i<4&&x;i++,x=x.parentElement)anc.push(`${x.tagName.toLowerCase()}.${[...x.classList].join('.')}${x.getAttribute('role')?'[role='+x.getAttribute('role')+']':''}`);out.push(`${sh?'[SHADOW] ':''}${d(e)} ${Math.round(r.width)}x${Math.round(r.height)} | ${hits.join(' | ')} | text="${e.innerText?.trim().slice(0,30).replace(/\n/g,' ')}"\n   ↑ ${anc.join(' < ')}`)}});walk(document,0);return out.join('\n')||'gri bulunamadı'})())
+```
+
+**Tuzak:** `:not(...)` içine pseudo-element (`::after`) yazılırsa Firefox kuralın tamamını sessizce
+atar. Google'daki ana "zeminler şeffaf" kuralı bu yüzden bir süre hiç çalışmadı.
+
+## Claude ile canlı bakım (bidi.py)
+
+`zen-browser --remote-debugging-port 9222` ile açılan Zen'e `~/dotfiles/zen/bidi.py` bağlanır:
+`tabs`, `eval <hedef> <js|@dosya>`, `shot <hedef> out.png`, `open <hedef> <url>`.
+Sayfaya `<style id="obel-dev">` enjekte edip önizleme yapılabilir — ama yazar stili
+userContent'in `!important` kurallarını ezemez; kesin sonuç için Zen yeniden başlatılır.
+Port açıkken yerel her program tarayıcıyı kontrol edebilir → iş bitince Zen'i normal aç.
+
+**Özgüllük:** Bazı genel kurallar `:not()` listesindeki id'ler yüzünden 3 id ağırlığında
+(örn. `#rso:not(#_) *:not(#tw-main…)`). Kendi kutu/buton kurallarımız onları yenemezse
+`:not(#_):not(#_):not(#_):not(#_)` (4 id) deseni kullanılır.
