@@ -15,9 +15,6 @@ end
 # OpenClaw Completion
 test -f "$HOME/.openclaw/completions/openclaw.fish"; and source "$HOME/.openclaw/completions/openclaw.fish"
 
-# LM Studio CLI (lms)
-set -gx PATH $PATH $HOME/.lmstudio/bin
-
 # opencode
 fish_add_path $HOME/.opencode/bin
 mise activate fish | source
