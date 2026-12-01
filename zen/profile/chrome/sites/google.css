@@ -411,6 +411,23 @@
     color: #f1f1ef !important;
   }
 
+  /* ETKİ: AI Modu cevabının altındaki aksiyon satırı (Kopyala, Paylaş, 👍, 👎, ⋮, kaynak
+           ikonları): Google'ın 2px gri kenarlıkları (bizde #202020) kaldırıldı.
+     KANCA: KIRILGAN .zkL70c (satır) + KALICI aria-label'lar (Metni kopyala, Paylaş, İyi/Kötü yanıt).
+     KIRILIRSA: Kenarlık dönerse 'Metni kopyala' butonundan yukarı çıkıp satırın sınıfını güncelle. */
+  html body .zkL70c:not(#_):not(#_):not(#_):not(#_) :is(button, div, img),
+  html body button:is([aria-label="Metni kopyala"], [aria-label="Paylaş"], [aria-label="İyi yanıt"], [aria-label="Kötü yanıt"], [aria-label="Copy text"], [aria-label="Share"], [aria-label="Good response"], [aria-label="Bad response"]):not(#_):not(#_):not(#_):not(#_) {
+    border-color: transparent !important;
+  }
+
+  /* ETKİ: AI Modu 'Soru sorun' kutusu (alttaki yüzen giriş) şeffaf kalıyordu → arkadaki cevap
+           metni içinden görünüyordu. Kutuya #0a0a0a zemin.
+     KANCA: KALICI data-xid=aim-mars-input-plate.
+     KIRILIRSA: Kutu yine şeffafsa textarea[aria-label='Soru sorun']'dan yukarı çıkıp 652px'lik kutuyu bul. */
+  html body [data-xid="aim-mars-input-plate"]:not(#_):not(#_):not(#_):not(#_) {
+    background-color: #0a0a0a !important;
+  }
+
   /* ETKİ: AI Modu 'Soru sorun' kutusundaki + (Dosya ve araç ekleyin) butonu: gri zemin
            .A918Hf::after'da (#4e5059, Google'da yuvarlak, bizde kare), açık daire ::before hover
            katmanı. → #161616 + #333, hover #222; daire yok, ortak hover outline'ı yok.
@@ -669,6 +686,37 @@
     background-color: #000000 !important;
     box-shadow: none !important;
   }
+}
+
+/* ETKİ: Sonuçtaki ⋮ ile açılan sağ yan panel ('Bu sonuç hakkında' / site önizlemesi):
+         1) kaydırınca sabit arama şeridinin (52px) ALTINDA durur, altına girmez;
+         2) site logosunun etrafındaki açık gri (#ecedef) çerçeve yok;
+         3) 'Ziyaret et' butonu: mavi hap zemini silindiği için koyu yazı kayboluyordu →
+            #161616 + #333 + açık yazı, hover zemin #222.
+   KANCA: KIRILGAN .PMoW3b (sticky, Google inline top:0 veriyor) .ray3be .PG8i1e > * (panel
+          gövdesi), .vsB8Xc (logo kutusu), a.pmDnwc .YSpSFd (Ziyaret et).
+   KIRILIRSA: bidi.py ile 'Kaynak hakkında' metninden yukarı çık; position:sticky olan
+          atanın sınıfını .PMoW3b yerine yaz. Şerit yüksekliği değişirse 52px/76px'i güncelle. */
+@-moz-document regexp("https://www\\.google\\.com(\\.tr)?/(search|webhp)?([?#].*)?") {
+  html body .PMoW3b:not(#_) { top: 52px !important; }
+  html body .ray3be:not(#_) { max-height: calc(100vh - 76px) !important; }
+  html body .PG8i1e:not(#_) {
+    --viewer-panel-height: calc(100vh - 76px) !important;
+    height: calc(100vh - 100px) !important;
+  }
+  html body .PG8i1e:not(#_) > * { height: 100% !important; }
+  html body .vsB8Xc:not(#_) { border-color: transparent !important; }
+  html body a.pmDnwc:not(#_):not(#_):not(#_):not(#_) .YSpSFd {
+    background-color: #161616 !important;
+    border: 1px solid #333333 !important;
+    padding: 6px 12px !important;
+  }
+  html body a.pmDnwc:not(#_):not(#_):not(#_):not(#_):hover .YSpSFd { background-color: #222222 !important; }
+  html body a.pmDnwc:not(#_):not(#_):not(#_):not(#_) .YSpSFd,
+  html body a.pmDnwc:not(#_):not(#_):not(#_):not(#_) .YSpSFd * { color: #e8eaf2 !important; }
+  /* fill sadece svg'ye: path'ler miras alır, fill="none" arka plan karesi boş kalır
+     (path'e doğrudan fill verilince ok ikonu beyaz kareye dönüyordu) */
+  html body a.pmDnwc:not(#_):not(#_):not(#_):not(#_) .YSpSFd svg { fill: currentColor !important; }
 }
 
 /* ETKİ: Sadece Görseller sekmesi — tüm zeminler şeffaf, önizleme/diyalog siyah.

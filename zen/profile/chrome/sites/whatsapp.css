@@ -142,13 +142,22 @@
     background: #0a0a0a !important;
     border: 1px solid #333333 !important;
   }
-  /* hover: çerçeve/zemin değişmez, sadece ikon + yazı turuncu */
+  /* hover: turuncu YOK — kutu zemini hafif açılır (#0a0a0a → #161616), çerçeve #333 kalır */
   [data-testid="intro-panel-empty-state-action-tile-group"] button:hover > div > div:first-child {
-    background: #0a0a0a !important;
+    background: #161616 !important;
     border-color: #333333 !important;
   }
-  [data-testid="intro-panel-empty-state-action-tile-group"] button:hover * {
-    color: #ff3c05 !important;
+  /* "Go to Calls" vb. kart butonu: düz dururken de turuncu çerçeve; hover'daki yeşil
+     katman (::after, --WDS-accent-RGB yeşil) yerine hafif beyaz parlama */
+  html body [data-testid="intro_panel_v2_title_card"]:not(#_):not(#_) button {
+    outline: 1px solid #ff3c05 !important;
+    outline-offset: -1px !important;
+  }
+  [data-testid="intro_panel_v2_title_card"] button::after {
+    background-color: transparent !important;
+  }
+  [data-testid="intro_panel_v2_title_card"] button:hover::after {
+    background-color: rgba(255, 255, 255, 0.08) !important;
   }
   [data-testid="intro-panel-empty-state-action-tile-group"] button,
   [data-testid="intro-panel-empty-state-action-tile-group"] button:is(:hover, :focus-visible) {
@@ -212,6 +221,8 @@
     color: #f1f1ef !important;
   }
   html body [data-testid="chatlist-header"]:not(#_) button:hover * { color: #ff3c05 !important; }
+  /* sol dikey menü (Chats/Calls/Status…, data-navbar-item): hover'da ikon turuncu OLMAZ */
+  html body [data-testid="chatlist-header"]:not(#_):not(#_) button[data-navbar-item]:hover * { color: #f1f1ef !important; }
 
   /* ETKİ: Sohbet arama kutusu: #0a0a0a + #333 çerçeve, odakta turuncu, imleç turuncu.
      KANCA: KALICI data-testid=chat-list-search-container + input[role=textbox] (yapı:
@@ -236,30 +247,32 @@
   }
 
   /* ETKİ: Filtre chip'leri (All/Unread/Favorites/Groups/+): seçili değilken #0a0a0a + #333,
-           hover'da çerçeve + yazı turuncu; seçili turuncu zemin + siyah yazı (aşağıdaki
+           hover'da zemin hafif açılır (turuncu yok); seçili turuncu zemin + siyah yazı (aşağıdaki
            #side kuralı).
-     KANCA: KALICI role=tablist[aria-label=chat-list-filters] + data-testid=filter-button +
-            aria-selected (kullanıcının DOM'undan).
-     KIRILIRSA: Chip'ler değişirse tablist'in aria-label'ını kontrol et. */
-  html body [aria-label="chat-list-filters"]:not(#_) button[role="tab"]:not([aria-selected="true"]) {
+     KANCA: KALICI data-testid=chat_list_filters_row (2026-11 yeni DOM: role=group, butonlar
+            aria-pressed + id all-filter/label_item_N) ya da eski role=tablist[aria-label=chat-list-filters]
+            + aria-selected.
+     KIRILIRSA: Chip'ler değişirse filtre satırının data-testid'ini ve seçili işaretini İncele. */
+  html body :is([aria-label="chat-list-filters"], [data-testid="chat_list_filters_row"]):not(#_) button:not([aria-selected="true"], [aria-pressed="true"]) {
     background: #0a0a0a !important;
     background-color: #0a0a0a !important;
     border: 1px solid #333333 !important;
     outline: none !important;
   }
-  html body [aria-label="chat-list-filters"]:not(#_) button[role="tab"]:not([aria-selected="true"]):hover {
-    border-color: #ff3c05 !important;
+  /* hover: turuncu YOK, ortak #333 outline YOK — zemin hafif açılır (#0a0a0a → #161616) */
+  html body :is([aria-label="chat-list-filters"], [data-testid="chat_list_filters_row"]):not(#_):not(#_) button:not([aria-selected="true"], [aria-pressed="true"]):hover {
+    background: #161616 !important;
+    background-color: #161616 !important;
+    border-color: #333333 !important;
+    outline: none !important;
   }
-  html body [aria-label="chat-list-filters"]:not(#_) button[role="tab"]:not([aria-selected="true"]):hover * {
-    color: #ff3c05 !important;
-  }
-  html body [aria-label="chat-list-filters"]:not(#_) button[role="tab"][aria-selected="true"],
-  html body [aria-label="chat-list-filters"]:not(#_) button[role="tab"][aria-selected="true"]:is(:hover, :focus-visible) {
+  html body :is([aria-label="chat-list-filters"], [data-testid="chat_list_filters_row"]):not(#_):not(#_) button:is([aria-selected="true"], [aria-pressed="true"]),
+  html body :is([aria-label="chat-list-filters"], [data-testid="chat_list_filters_row"]):not(#_):not(#_) button:is([aria-selected="true"], [aria-pressed="true"]):is(:hover, :focus-visible) {
     border: 1px solid #ff3c05 !important;
     outline: none !important;
     background-color: #ff3c05 !important;
   }
-  html body [aria-label="chat-list-filters"]:not(#_) button[role="tab"][aria-selected="true"]:hover * {
+  html body :is([aria-label="chat-list-filters"], [data-testid="chat_list_filters_row"]):not(#_):not(#_) button:is([aria-selected="true"], [aria-pressed="true"]):hover * {
     color: #000000 !important;
   }
 
@@ -295,11 +308,35 @@
      KANCA: KALICI [data-testid=msg-meta]'nın kapsayıcısı (kullanıcının DOM'undan).
      KIRILIRSA: Yeşil dönerse saat etiketini İncele; zemin msg-meta'nın kendisinde mi üstünde mi? */
   /* sadece medya/sticker mesajlarında (metin balonunda saatin arkası balon renginde kalsın) */
-  [data-testid="msg-container"]:has([data-testid="sticker-container"], img:not([src*="pps.whatsapp"]), video) :has(> [data-testid="msg-meta"]),
-  [data-testid="msg-container"]:has([data-testid="sticker-container"], img:not([src*="pps.whatsapp"]), video) [data-testid="msg-meta"] {
+  [data-testid="msg-container"]:has([data-testid="sticker-container"], [data-testid="video-content"], img:not([src*="pps.whatsapp"]), video):not(:has([data-testid="link-preview-container"])) :has(> [data-testid="msg-meta"]),
+  [data-testid="msg-container"]:has([data-testid="sticker-container"], [data-testid="video-content"], img:not([src*="pps.whatsapp"]), video):not(:has([data-testid="link-preview-container"])) [data-testid="msg-meta"] {
     background: #000000 !important;
     background-color: #000000 !important;
     background-image: none !important;
+  }
+  /* ETKİ: Medya/sticker üstündeki saat: siyah kutu yok; yazı kalın beyaz; fotoğraf/video
+           üstündeyse sağ alttan hafif siyah gradyan. Tiklere dokunulmaz. Link önizlemeleri hariç.
+     KANCA: KALICI data-testid=msg-meta; indirilmemiş (bulanık) video = data-testid=video-content; emoji img'leri (.emoji) medya sayılmaz → metin balonları hariç. */
+  html body [data-testid="msg-container"]:has([data-testid="sticker-container"], [data-testid="video-content"], img:not([src*="pps.whatsapp"], .emoji), video):not(:has([data-testid="link-preview-container"])):not(#_) :has(> [data-testid="msg-meta"]),
+  html body [data-testid="msg-container"]:has([data-testid="sticker-container"], [data-testid="video-content"], img:not([src*="pps.whatsapp"], .emoji), video):not(:has([data-testid="link-preview-container"])):not(#_) [data-testid="msg-meta"] {
+    background: transparent !important;
+    background-color: transparent !important;
+  }
+  html body [data-testid="msg-container"]:has([data-testid="sticker-container"], [data-testid="video-content"], img:not([src*="pps.whatsapp"], .emoji), video):not(:has([data-testid="link-preview-container"])):not(#_) [data-testid="msg-meta"] *:not(svg, svg *, [data-icon], [data-icon] *) {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+  }
+  /* fotoğraf/video üstündeki saat: sağ alttan hafif siyah gradyan karartma (okunurluk) */
+  html body [data-testid="msg-container"]:has([data-testid="image-thumb"], [data-testid="video-content"]):not(#_) :has(> [data-testid="msg-meta"])::before {
+    content: "" !important;
+    position: absolute !important;
+    right: -8px !important;
+    bottom: -8px !important;
+    width: 220px !important;
+    height: 120px !important;
+    background: radial-gradient(ellipse 100% 100% at 100% 100%, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.25) 45%, transparent 75%) !important;
+    pointer-events: none !important;
+    z-index: -1 !important;
   }
 
   /* ETKİ: Sohbet listesi: seçili sohbet kutusu #161616 + #333 çerçeve; hover'da #333 çerçeve.
@@ -458,14 +495,10 @@
   /* yükleme spinner'ları hariç */
   *:not([class*="spinner" i], [class*="spinner" i] *, [class*="loader" i], [class*="loader" i] *, [role="progressbar"] *, circle), *:not([class*="spinner" i], [class*="spinner" i] *, [class*="loader" i], [class*="loader" i] *, [role="progressbar"] *, circle)::before, *:not([class*="spinner" i], [class*="spinner" i] *, [class*="loader" i], [class*="loader" i] *, [role="progressbar"] *, circle)::after { border-radius: 0 !important; }
 
-  /* ETKİ: Sohbet filtreleri (All/Unread/…): hover turuncu çerçeve, seçili turuncu zemin.
+  /* ETKİ: Sohbet filtreleri (All/Unread/…): hover katmanları şeffaf, seçili turuncu zemin (hover zemini yukarıdaki chip kuralında).
      KANCA: KALICI #side + role=tab / aria-selected / aria-pressed.
      KIRILIRSA: Seçili filtre turuncu değilse filtre butonunun seçili işaretini İncele ile bul. */
-  /* Filtre chip'leri (All / Unread / Favorites…): hover = turuncu kenarlık, yuvarlak
-     hover katmanı yok */
   #side :is([role="tab"], [role="tablist"] button, button[aria-pressed], button[aria-selected]):hover {
-    border-color: #ff3c05 !important;
-    background-color: transparent !important;
     color: #f1f1ef !important;
   }
   #side :is([role="tab"], [role="tablist"] button, button[aria-pressed], button[aria-selected])::before,
@@ -491,5 +524,126 @@
   img[src*="pps.whatsapp.net"], [aria-label*="avatar" i], [class*="avatar" i] {
     clip-path: none !important;
     mask: none !important;
+  }
+
+  /* ETKİ: Sohbet başlığı (kişi/grup adı satırı) hover'da kare çerçeve YOK (common.css #333 outline'ı kapalı).
+     KANCA: KALICI data-testid=conversation-info-header-button.
+     KIRILIRSA: Çerçeve dönerse başlık butonunun data-testid'ini İncele. */
+  html body [data-testid="conversation-info-header-button"]:not(#_):not(#_):hover:not(:focus-visible) {
+    outline: none !important;
+  }
+
+  /* ETKİ: Sağ bilgi paneli (Contact/Group info, Message info) hover dili: zemin hafif açılır
+           (#0a0a0a / beyaz %8-10 katman) + #333 çerçeve, TEK katmanda (iç içe kaymış zeminler yok).
+           - ✕/Edit vb. butonlar: #333 çerçeve (WhatsApp'ın %10 beyaz ::after katmanı zemin olur)
+           - Voice/Video/Search: çerçeve tüm butona değil, gri ikon kutusuna
+           - Satırlar (Starred, Mute, Add member…): role=button'ın kendisi #0a0a0a + #333; içteki
+             kaymış (daha dar/uzun) dolgu katmanları şeffaf
+           - Ortak gruplar listesi: listitem tam genişlik #0a0a0a + #333; içteki cell-frame şeffaf
+           - Medya küçük resimleri: opak gri ::after yerine beyaz %8 + #333
+     KANCA: KALICI data-testid=chat-info-drawer / media-canvas / cell-frame-container + role=button/listitem.
+     KIRILIRSA: Çift/kaymış zemin dönerse satırı İncele: hover'da hangi iç div zemin alıyor → şeffaf listesine ekle. */
+  html body [data-testid="chat-info-drawer"]:not(#_):not(#_) :is(button, [role="button"]):hover:not(:focus-visible) {
+    outline: 1px solid #333333 !important;
+    outline-offset: -1px !important;
+  }
+  html body [data-testid="chat-info-drawer"]:not(#_):not(#_) [role="button"]:hover {
+    background-color: #0a0a0a !important;
+  }
+  html body [data-testid="chat-info-drawer"]:not(#_):not(#_) [role="button"]:hover > div,
+  html body [data-testid="chat-info-drawer"]:not(#_):not(#_) [role="button"]:hover > div > div {
+    background-color: transparent !important;
+  }
+  /* Voice / Video / Search kutuları */
+  html body [data-testid="chat-info-drawer"]:not(#_):not(#_) button:has(> div > div:first-child + div:last-child):hover {
+    outline: none !important;
+  }
+  html body [data-testid="chat-info-drawer"]:not(#_):not(#_) button:has(> div > div:first-child + div:last-child):hover > div > div:first-child {
+    outline: 1px solid #333333 !important;
+    outline-offset: -1px !important;
+  }
+  /* ortak gruplar listesi */
+  /* liste kaydırıcısı satırın 1px altından başlıyor (overflow:auto kırpıyor) → -1px'de üst
+     çizgi kesiliyordu; -2px ile çerçeve kutunun tamamen içinde kalır */
+  html body [data-testid="chat-info-drawer"]:not(#_):not(#_) [role="listitem"]:has([data-testid="cell-frame-container"]):hover {
+    background-color: #0a0a0a !important;
+    outline: 1px solid #333333 !important;
+    outline-offset: -2px !important;
+  }
+  /* listitem içindeki role=button da genel satır kuralından çerçeve alıyordu → çift çerçeve; tek çerçeve listitem'de */
+  html body [data-testid="chat-info-drawer"]:not(#_):not(#_):not(#_) [role="listitem"]:has([data-testid="cell-frame-container"]) [role="button"]:hover {
+    outline: none !important;
+  }
+  html body [data-testid="chat-info-drawer"]:not(#_):not(#_) [role="listitem"]:hover [data-testid="cell-frame-container"] {
+    background-color: transparent !important;
+    outline: none !important;
+  }
+  /* medya küçük resimleri */
+  html body [data-testid="chat-info-drawer"]:not(#_):not(#_) [data-testid="media-canvas"]:hover {
+    outline: 1px solid #333333 !important;
+    outline-offset: -1px !important;
+  }
+  html body [data-testid="chat-info-drawer"]:not(#_):not(#_) [data-testid="media-canvas"]:hover::after {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+  }
+
+  /* ETKİ: Sticker mesajlarında balon yok: turuncu/#202020 çerçeve ve siyah/#0a0a0a zemin kalkar.
+     KANCA: KALICI msg-container > div:first-of-type + data-testid=sticker-container.
+     KIRILIRSA: Çerçeve dönerse sticker'ı İncele: çerçeveli kutu msg-container'ın hangi çocuğu? */
+  html body [data-testid="msg-container"]:has([data-testid="sticker-container"]):not(#_):not(#_),
+  html body [data-testid="msg-container"]:has([data-testid="sticker-container"]):not(#_):not(#_) > div:first-of-type {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+  }
+
+  /* ETKİ: Sohbet duvar kağıdı (desen/doodle) her yerde düz siyah — Message info önizlemesi dahil.
+     KANCA: KALICI data-testid^=conversation-background (desen mask-image ile zemin renginden çiziliyor).
+     KIRILIRSA: Desen dönerse arka planı İncele: data-testid değişmiş mi? */
+  [data-testid^="conversation-background"] {
+    background-color: #000000 !important;
+    mask-image: none !important;
+  }
+
+  /* ETKİ: "Aşağı kaydır" butonu ve giden mesajdaki ⌄ menü butonu gri yerine siyah.
+     KANCA: KALICI aria-label="Scroll to bottom" / "Context menu" (aria-label*=menu).
+     KIRILIRSA: Gri dönerse butonun aria-label'ını kontrol et (dil değişince Türkçe olur). */
+  button:is([aria-label="Scroll to bottom"], [aria-label*="aşağı" i]) {
+    background-color: #000000 !important;
+    box-shadow: none !important;
+  }
+  [data-testid="msg-container"]:is(:has(span[aria-label="You:"]), :has(span[aria-label="Siz:"]), :has([data-testid="msg-meta"] svg)) :is(button[aria-label*="menu" i], [role="button"][aria-label*="menu" i]),
+  [data-testid="msg-container"]:is(:has(span[aria-label="You:"]), :has(span[aria-label="Siz:"]), :has([data-testid="msg-meta"] svg)) :has(> :is(button[aria-label*="menu" i], [role="button"][aria-label*="menu" i])) {
+    background: linear-gradient(to right, transparent, #000000 45%) !important;
+  }
+
+  /* ETKİ: Medya/sticker mesajlarında ⌄ menü butonunun arkasındaki gri kutu → siyah.
+     KANCA: KALICI data-testid=icon-down-context + kardeş div (gri kutu, kullanıcının DOM'undan).
+     KIRILIRSA: Gri dönerse ⌄'yi İncele: kutu hâlâ icon-down-context'in kardeşi mi? */
+  [data-testid="icon-down-context"] ~ div {
+    background: #000000 !important;
+    background-color: #000000 !important;
+  }
+
+  /* ETKİ: Yuvarlak video mesajı (video note): yeşil/turuncu ilerleme halkası gizli. Video ve
+           küçük resim dosyada zaten daire (köşeler siyah piksel) → zoom YOK (kullanıcı
+           istemedi); kutuya oturan temiz daireye kırpılır.
+     KANCA: KALICI data-testid=loading-spinner > svg[viewBox="0 0 44 44"] (208px halka).
+     KIRILIRSA: Yeşil halka dönerse video mesajını İncele: halka hâlâ loading-spinner mı? */
+  [data-testid="msg-container"]:has([data-testid="loading-spinner"] svg[viewBox="0 0 44 44"]) [data-testid="loading-spinner"] {
+    display: none !important;
+  }
+  /* dosyadaki daire kutudan büyük (kenarlar düz, köşeler yuvarlak) → kutuya oturan temiz daire */
+  [data-testid="msg-container"]:has([data-testid="loading-spinner"] svg[viewBox="0 0 44 44"]) button:has(video) {
+    clip-path: circle(50%) !important;
+  }
+
+  /* ETKİ: Tooltip yazıları görünür: WhatsApp ters renkli tooltip'te yazıyı koyu (#0a0a0a)
+           veriyor, bizim #0a0a0a zeminde kayboluyordu → açık renk.
+     KANCA: KALICI role=tooltip.
+     KIRILIRSA: Yazı yine görünmezse tooltip'i İncele: renk hangi iç öğede? */
+  html body [role="tooltip"]:not(#_),
+  html body [role="tooltip"]:not(#_) * {
+    color: #f1f1ef !important;
   }
 }

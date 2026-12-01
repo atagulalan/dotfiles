@@ -1,0 +1,234 @@
+/* Bakım: etiketlerin anlamı ve bozulunca izlenecek yol → sites/BAKIM.md */
+/* Obel — X (Twitter). X react-native-web kullanıyor: her renk/kenarlık tek bir atomik sınıf
+   (.r-xxxx) ve sınıf adı DEĞERİN hash'i → aynı renk = aynı sınıf (deploy'dan bağımsız, ORTA).
+   Bu yüzden renk eşlemesi doğrudan sınıf → bizim palet şeklinde yapılıyor.
+   Sınıf listesini yeniden çıkarmak için: bidi.py eval x.com ile styleSheets içinde
+   /^\.r-\w+ \{ (color|background-color|border-…): rgb…/ kurallarını listele. */
+@-moz-document domain("x.com"), domain("twitter.com") {
+
+  /* ETKİ: Her şey kare köşe (avatarlar dahil, diğer sitelerle aynı).
+     KANCA: GENEL *.
+     KIRILIRSA: — */
+  html body *:not(#_),
+  html body *:not(#_)::before,
+  html body *:not(#_)::after {
+    border-radius: 0 !important;
+  }
+
+  /* ETKİ: X mavisi → turuncu (yazı, link, doğrulanmış rozeti, sekme alt çizgisi, bildirim
+           rozeti, "yeni gönderiler" butonu, imleç, mavi çerçeveler, açık mavi katmanlar).
+     KANCA: ORTA atomik renk sınıfları (rgb(29,155,240) ve tonları).
+     KIRILIRSA: Mavi bir şey kalırsa İncele → Styles'ta mavi değeri veren .r-… sınıfını buraya ekle. */
+  html body :is(.r-1cvl2hr, .r-9invzl):not(#_) { color: #ff3c05 !important; }
+  html body :is(.r-l5o3uw, .r-1vtznih, .r-yuvema):not(#_) { background-color: #ff3c05 !important; }
+  html body .r-vhj8yc:not(#_) { border-color: #ff3c05 !important; }
+  html body .r-v35349:not(#_) { border-bottom-color: #ff3c05 !important; }
+  html body .r-nf76sl:not(#_) { caret-color: #ff3c05 !important; }
+  html body :is(.r-1peqgm7, .r-1w2mbsr, .r-1eltapf):not(#_) { background-color: rgba(255, 60, 5, 0.12) !important; }
+  html body .r-r18ze4:not(#_) { background-color: rgba(255, 60, 5, 0.2) !important; }
+  html body .r-eok2q2:not(#_) { background-color: rgba(255, 60, 5, 0.58) !important; }
+  /* turuncu zeminli öğelerin içindeki yazı/ikon siyah (rozet sayısı, yeni gönderiler) */
+  html body .r-l5o3uw:not(#_) :is(span, svg) { color: #000000 !important; }
+
+  /* ETKİ: Beyaz hap butonlar (Post, Follow, Get Premium, Subscribe…) → turuncu zemin + siyah yazı;
+           hover'da hafif koyulaşır.
+     KANCA: ORTA .r-1sw30gj (rgb(239,243,244) zemin) / .r-jc7xae (hover zemini).
+     KIRILIRSA: Buton yine beyazsa İncele: zemini veren .r-… sınıfı değişmiş olabilir. */
+  html body .r-1sw30gj:not(#_) { background-color: #ff3c05 !important; border-color: #ff3c05 !important; }
+  html body :is(.r-jc7xae, .r-6wtuen, .r-1bimlpy):not(#_) { background-color: #e03404 !important; }
+  html body :is(.r-1sw30gj, .r-jc7xae, .r-6wtuen):not(#_) :is(span, div) { color: #000000 !important; }
+
+  /* ETKİ: X bazı renkleri sınıf yerine inline style ile veriyor (Post/Follow butonları, sekme
+           alt çizgisi, "Show more" linki) → aynı eşleme style attribute'u üzerinden.
+     KANCA: GENEL [style*="…rgb(…)"] (X'in renk değerleri; değişmez).
+     KIRILIRSA: İncele → element.style'da hangi değer var, ona göre seçiciyi güncelle. */
+  html body [style*="background-color: rgb(29, 155, 240)"]:not(#_) { background-color: #ff3c05 !important; }
+  html body :is([style^="color: rgb(29, 155, 240)"], [style*="; color: rgb(29, 155, 240)"]):not(#_) { color: #ff3c05 !important; }
+  html body [style*="border-color: rgb(29, 155, 240)"]:not(#_) { border-color: #ff3c05 !important; }
+  html body [style*="background-color: rgb(239, 243, 244)"]:not(#_) { background-color: #ff3c05 !important; }
+  html body [style*="background-color: rgb(239, 243, 244)"]:not(#_) :is(span, div) { color: #000000 !important; }
+  html body :is([style*="background-color: rgb(215, 219, 220)"], [style*="background-color: rgb(191, 194, 195)"]):not(#_) { background-color: #e03404 !important; }
+  html body :is([style*="background-color: rgb(215, 219, 220)"], [style*="background-color: rgb(191, 194, 195)"]):not(#_) :is(span, div) { color: #000000 !important; }
+
+  /* ETKİ: Hover/basılı durum: X CSS :hover kullanmıyor, JS ile hover sınıfı ekliyor
+           (.r-1hdo0pc = rgba(231,233,234,.1) zemin; bazen inline style) → aynı öğeye #333 çerçeve
+           (zemin X'in hafif açık tonu kalır).
+     KANCA: ORTA hover zemin sınıfları + GENEL inline style değerleri.
+     KIRILIRSA: Hover'da çerçeve yoksa hover sırasında öğenin style attribute'unu oku (bidi.py). */
+  html body :is(.r-1hdo0pc, .r-1a7u7ko, .r-pjtv4k, .r-11gmi9o,
+                [style*="background-color: rgba(231, 233, 234, 0.1)"], [style*="background-color: rgba(231, 233, 234, 0.2)"],
+                [style*="background-color: rgba(239, 243, 244, 0.1)"], [style*="background-color: rgba(239, 243, 244, 0.2)"],
+                [style*="background-color: rgba(255, 255, 255, 0.03)"]):not(#_) {
+    outline: 1px solid #333333 !important;
+    outline-offset: -1px !important;
+  }
+
+  /* ETKİ: Yapışkan üst başlıklar (For you / Following, profil başlığı…) yarı saydam + bulanık
+           yerine düz siyah (arkadaki gönderi yazıları içinden okunmasın).
+     KANCA: ORTA .r-5zmot (rgba(0,0,0,.65) zemin).
+     KIRILIRSA: Başlık yine saydamsa İncele: zemini veren .r-… sınıfını ekle. */
+  html body .r-5zmot:not(#_) { background-color: #000000 !important; backdrop-filter: none !important; }
+
+  /* ETKİ: Kenarlıklar X grisi (#2f3336) → bizim silik #1a1a1a; çekmece/pop-up kenarları #333.
+     KANCA: ORTA atomik kenarlık sınıfları.
+     KIRILIRSA: Gri çizgi kalırsa İncele: border-*-color veren .r-… sınıfını ekle. */
+  html body :is(.r-1kqtdi0, .r-1roi411, .r-1l9avrr, .r-16cnnyw, .r-14wv3jr):not(#_) { border-color: #1a1a1a !important; }
+  html body .r-motplv:not(#_) { border-left-color: #1a1a1a !important; }
+  html body .r-1hm43qg:not(#_) { border-right-color: #1a1a1a !important; }
+  html body :is(.r-2sztyj, .r-12s0y0c, .r-fyhzqi):not(#_) { border-top-color: #1a1a1a !important; }
+  html body .r-1igl3o0:not(#_) { border-bottom-color: #1a1a1a !important; }
+  html body :is(.r-316qow, .r-j7xza8, .r-7jjzhb, .r-10peje4, .r-1iio2on):not(#_) { border-color: #333333 !important; }
+
+  /* ETKİ: Gri yüzeyler (kartlar, arama kutusu, menüler) → #0a0a0a / #161616.
+     KANCA: ORTA atomik zemin sınıfları.
+     KIRILIRSA: Mavi-gri zemin kalırsa İncele: zemini veren .r-… sınıfını ekle. */
+  html body :is(.r-g2wdr4, .r-z32n2g, .r-1xsd2s, .r-2nnzd4, .r-124pnr2, .r-cl2sl0):not(#_) { background-color: #0a0a0a !important; }
+  html body :is(.r-1fkb3t2, .r-gu4em3, .r-1bnu78o, .r-10hc2z2):not(#_) { background-color: #161616 !important; }
+  html body :is(.r-1shrkeu, .r-r7pcdh, .r-1m9ckf1):not(#_) { background-color: #222222 !important; }
+
+  /* ETKİ: Yazı renkleri → paletimiz: ana #f1f1ef, soluk #6a6a68; ikon dolguları aynı.
+     KANCA: ORTA atomik renk sınıfları.
+     KIRILIRSA: — */
+  html body :is(.r-1nao33i, .r-54znze):not(#_) { color: #f1f1ef !important; }
+  html body :is(.r-1bwzh9t, .r-14j79pv):not(#_) { color: #6a6a68 !important; }
+  html body .r-1o2jch0:not(#_) { fill: #f1f1ef !important; }
+  html body .r-s7we3t:not(#_) { fill: #6a6a68 !important; }
+
+  /* ETKİ: Odaktaki arama kutusu çerçevesi turuncu.
+     KANCA: KALICI data-testid=SearchBox_Search_Input.
+     KIRILIRSA: — */
+  html body form[role="search"]:not(#_):focus-within :has(> * > [data-testid="SearchBox_Search_Input"]),
+  html body form[role="search"]:not(#_):focus-within :has(> [data-testid="SearchBox_Search_Input"]) {
+    border-color: #ff3c05 !important;
+  }
+
+  /* ETKİ: Sağ sütundaki Premium reklam kartı ("Get Grok Bot with X Premium", "Subscribe to
+           Premium"…) gizli.
+     KANCA: KALICI aside[role=complementary] + aria-label'da "Premium".
+     KIRILIRSA: Kart geri gelirse kartı İncele: aside'ın aria-label'ı ne diyor? */
+  html body aside[role="complementary"]:is([aria-label*="Premium" i], [aria-label*="Grok" i]):not(#_) {
+    display: none !important;
+  }
+
+  /* ETKİ: Sağ alttaki yüzen Grok butonu gizli; mesaj (Chat) butonunun parlama gölgesi yok.
+     KANCA: KALICI data-testid=GrokDrawer / chat-drawer-main.
+     KIRILIRSA: Grok geri gelirse yüzen butonu İncele, data-testid'ini kontrol et. */
+  html body [data-testid="GrokDrawer"]:not(#_) {
+    display: none !important;
+  }
+  html body [data-testid="chat-drawer-main"]:not(#_) {
+    box-shadow: none !important;
+    transition: none !important; /* box-shadow geçişi gölgeyi takılı bırakıyordu */
+  }
+
+  /* ETKİ: Sağ sütun sadeleştirme: "Who to follow" kartı ve alt bilgi (Terms, Privacy…) gizli;
+           sağ sütun kartlarının (Today's News, What's happening) çerçevesi yok.
+     KANCA: KALICI aside[aria-label="Who to follow"], nav[aria-label=Footer],
+            [aria-label="Timeline: Trending now"] (kartlar = bunları içeren çerçeveli div, 2 üst).
+     KIRILIRSA: Kart geri gelirse aria-label'ını İncele (dil Türkçe olursa etiket değişir:
+                "Kimi takip etmeli", "Altbilgi", "Zaman Akışı: Gündem"). */
+  html body [data-testid="sidebarColumn"]:not(#_) :is(
+      div:has(> div > aside[aria-label="Who to follow"]), div:has(> div > aside[aria-label="Kimi takip etmeli"]),
+      div:has(> nav[aria-label="Footer"]), div:has(> nav[aria-label="Altbilgi"])) {
+    display: none !important;
+  }
+  /* sağ sütundaki kartların (Today's News, What's happening…) çerçevesi yok — kartların
+     aria-label'ı yok, ortak kap [aria-label=Trending] > div > div */
+  html body [data-testid="sidebarColumn"]:not(#_) :is([aria-label="Trending"], [aria-label="Gündem"]) > div > div,
+  html body [data-testid="sidebarColumn"]:not(#_) div:has(> section > [aria-label^="Timeline: Trending"]) {
+    border-color: transparent !important;
+  }
+
+  /* ETKİ: Gönderilerin sağ üstündeki Grok butonu ("Explain this post") gizli.
+     KANCA: KALICI button[aria-label="Grok actions"] (tek çocuklu kabıyla birlikte, boşluk kalmasın).
+     KIRILIRSA: Buton geri gelirse aria-label'ını İncele (Türkçe arayüzde etiket değişir). */
+  html body :is(button[aria-label="Grok actions"], div:has(> button[aria-label="Grok actions"]:only-child)):not(#_) {
+    display: none !important;
+  }
+
+  /* ETKİ: Avatar/isim üstüne gelince açılan profil kartı (hover card): #333 çerçeve;
+           alttaki Grok "Profile Summary" butonu gizli (kabıyla birlikte, boşluk kalmasın).
+     KANCA: KALICI data-testid=HoverCard + kartta data-testid'siz tek buton (Follow butonunun
+            testid'si "…-follow"/"…-unfollow").
+     KIRILIRSA: Buton geri gelirse İncele: kartta testid'siz başka buton eklenmiş olabilir,
+            butonun aria-label/ikonundan seç. */
+  html body [data-testid="HoverCard"]:not(#_) { border: 1px solid #333333 !important; }
+  /* ⋮ menüsü (Unfollow / Mute / Block…): aynı #333 çerçeve.
+     KANCA: KALICI [role=menu] [data-testid=Dropdown]. */
+  html body [role="menu"] [data-testid="Dropdown"]:not(#_) { border: 1px solid #333333 !important; }
+  html body [data-testid="HoverCard"]:not(#_) div:has(> button:not([data-testid])) { display: none !important; }
+
+  /* ETKİ: Başkasının profilindeki "@…, you aren't verified yet / Get Verified" reklam kutusu gizli.
+     KANCA: KALICI data-testid=verified_profile_visitor_upsell.
+     KIRILIRSA: Kutu geri gelirse içindeki /i/premium_sign_up linkinden yukarı çıkıp testid'ini kontrol et. */
+  html body [data-testid="verified_profile_visitor_upsell"]:not(#_) { display: none !important; }
+  /* ETKİ: Profil başlığındaki (sağ üst, aramanın yanı) Grok "Profile Summary" butonu gizli.
+     KANCA: KALICI button[aria-label="Profile Summary"] (Türkçe arayüzde etiket değişir). */
+  html body button[aria-label="Profile Summary"]:not(#_) { display: none !important; }
+
+  /* ETKİ: Sol üstteki X logosu gizli (kabıyla birlikte, menü yukarı kayar).
+     KANCA: KALICI header h1[role=heading] > a[aria-label="X"].
+     KIRILIRSA: Logo geri gelirse logoyu İncele: aria-label hâlâ "X" mi? */
+  html body header[role="banner"]:not(#_) div:has(> h1[role="heading"] > a[aria-label="X"]) {
+    display: none !important;
+  }
+
+  /* ETKİ: Sol menüdeki büyük Post butonu gizli (gönderi yazma ana akıştaki kutudan).
+     KANCA: KALICI data-testid=SideNav_NewTweet_Button (tek çocuklu kabıyla birlikte).
+     KIRILIRSA: Buton geri gelirse data-testid'ini İncele. */
+  html body :is([data-testid="SideNav_NewTweet_Button"], div:has(> [data-testid="SideNav_NewTweet_Button"]:only-child)):not(#_) {
+    display: none !important;
+  }
+
+  /* ETKİ: Sol alttaki hesap butonunda SADECE avatar gizli (ad, @kullanıcı ve ⋯ kalır).
+     KANCA: KALICI data-testid=SideNav_AccountSwitcher_Button içindeki UserAvatar-Container-*.
+     KIRILIRSA: Avatar geri gelirse butonun içini İncele, avatar kabının data-testid'ini kontrol et. */
+  html body [data-testid="SideNav_AccountSwitcher_Button"]:not(#_) [data-testid^="UserAvatar-Container"] {
+    display: none !important;
+  }
+
+  /* ETKİ: Ana akıştaki "For you / Following" başlığı yapışkan değil: aşağı inince sayfayla
+           birlikte kayıp gider (yeni gönderiler balonu da onunla gider).
+     KANCA: KALICI primaryColumn + [aria-label="Home timeline"] + role=tablist; yapışkanlığı veren
+            ORTA .r-gtdqiz (position: sticky).
+     KIRILIRSA: Başlık yine yapışıyorsa İncele: position:sticky hangi öğede? */
+  html body [data-testid="primaryColumn"]:not(#_) :is([aria-label="Home timeline"], [aria-label="Ana Sayfa zaman akışı"]) div:has([role="tablist"]):is(.r-gtdqiz, [style*="sticky"]) {
+    position: relative !important;
+  }
+
+  /* ETKİ: Orta sütunun (akış) sağ/sol çerçevesi yok.
+     KANCA: KALICI data-testid=primaryColumn.
+     KIRILIRSA: — */
+  html body [data-testid="primaryColumn"]:not(#_) {
+    border-left-color: transparent !important;
+    border-right-color: transparent !important;
+  }
+
+  /* ETKİ: Akışta gönderiler arasında 24px siyah boşluk (kart çerçevesi YOK — kullanıcı istemedi;
+           X'in kendi alt ayırıcı çizgisi kalır).
+           (Hücreler mutlak konumlu/sanal liste ve X hücrenin iç kutusunu ölçüyor: cellInnerDiv'e
+           padding/margin verilirse ölçülmüyor, kartlar 12px üst üste biniyor. Boşluk bu yüzden
+           ölçülen iç kutuya 24px siyah border-bottom olarak veriliyor.)
+           Zincirde devam eden gönderilerde (avatarın altında bir sonrakine inen çizgi varsa:
+           Tweet-User-Avatar ~ .r-1bnu78o) boşluk YOK, yoksa bağlantı çizgisi kesik görünür.
+     KANCA: KALICI data-testid=cellInnerDiv / article[data-testid=tweet].
+     KIRILIRSA: Kartlar üst üste binerse padding'i kaldır; X yüksekliği ölçmüyor demektir. */
+  html body [data-testid="primaryColumn"]:not(#_) [data-testid="cellInnerDiv"] > div:has(article[data-testid="tweet"]):not(:has([data-testid="Tweet-User-Avatar"] ~ :is(.r-1bnu78o, .r-m5arl1))) {
+    border-bottom: 24px solid #000000 !important;
+  }
+  /* gönderi hover: çerçeve YOK, zemin şeffaf kalır (X'in hafif açık hover zemini kapalı) */
+  html body [data-testid="primaryColumn"]:not(#_):not(#_) article[data-testid="tweet"] {
+    background-color: transparent !important;
+    outline: none !important;
+  }
+
+  /* ETKİ: Sol menüden Calls, Grok, Creator Studio, Premium gizli.
+     KANCA: KALICI href (/i/calls, /i/grok, /i/jf/creators, /i/premium…) + data-testid.
+     KIRILIRSA: Öğe geri gelirse bağlantının href'ini İncele. */
+  html body nav[role="navigation"]:not(#_) a:is([href="/i/calls"], [href="/i/grok"], [href^="/i/jf/creators"], [href^="/i/premium"],
+      [data-testid="AppTabBar_Calls_Link"], [data-testid="premium-signup-tab"]) {
+    display: none !important;
+  }
+
+  ::selection { background: #ff3c05; color: #000000; }
+}

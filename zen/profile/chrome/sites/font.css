@@ -1,11 +1,11 @@
 /* Bakım: etiketlerin anlamı ve bozulunca izlenecek yol → sites/BAKIM.md */
-/* Obel — 4 sitede Space Grotesk (yerel kurulu, ~/.local/share/fonts).
+/* Obel — 5 sitede Space Grotesk (yerel kurulu, ~/.local/share/fonts).
    Kod blokları monospace kalır; ikon fontları (Material/Google Symbols vb.)
    bozulmasın diye ikon sınıfları hariç. */
-/* ETKİ: 4 sitede tüm metin Space Grotesk; kod blokları ve ikon fontları hariç.
+/* ETKİ: 5 sitede tüm metin Space Grotesk; kod blokları ve ikon fontları hariç.
    KANCA: GENEL * + ikon sınıf kalıpları (icon/material/symbol/glyph, data-icon).
    KIRILIRSA: Bir ikonun yerine kelime çıkarsa (ligature ikon) o ikonun sınıfını :not() listesine ekle. */
-@-moz-document domain("youtube.com"), domain("web.whatsapp.com"), domain("chatgpt.com"),
+@-moz-document domain("youtube.com"), domain("web.whatsapp.com"), domain("chatgpt.com"), domain("x.com"), domain("twitter.com"), domain("reddit.com"),
   regexp("https://www\\.google\\.com(\\.tr)?/(search|webhp)?([?#].*)?") {
   :root, body,
   *:not(pre, code, kbd, samp, pre *, code *, i, .ytp-time-display,

@@ -1,0 +1,216 @@
+/* Bakım: etiketlerin anlamı ve bozulunca izlenecek yol → sites/BAKIM.md */
+/* Obel — Reddit (yeni arayüz "shreddit"). Reddit tüm renkleri --color-* değişkenleriyle veriyor ve
+   koyu temayı kök yerine iç öğelerde (.theme-beta / .theme-rpl / .sidebar-grid) yeniden tanımlıyor →
+   değişkenler her öğede (*) !important ile eziliyor. Çoğu bileşen shadow DOM içinde; userContent
+   (kullanıcı stili) shadow ağaçlarına da uygulandığı için seçiciler sınır gözetmeden yazılabiliyor.
+   Değişken listesini yeniden çıkarmak için: redditstatic.com/shreddit/styles-css-*.css içinde
+   ".theme-dark .theme-beta" bloğu. */
+@-moz-document domain("reddit.com") {
+
+  /* ETKİ: Reddit paleti → bizim palet (zeminler siyah/#0a0a0a/#161616, yazılar #f1f1ef/#bdbdbb/#6a6a68,
+           mavi linkler/vurgular turuncu, beyaz butonlar turuncu zemin + siyah yazı, oy turuncu).
+     KANCA: GENEL --color-* tasarım değişkenleri (Reddit design system "RPL"; yıllardır aynı adlar).
+     KIRILIRSA: Bir yer eski renkte kalırsa İncele → Styles'ta rengi veren var(--color-…) adını bul, buraya ekle. */
+  :root, *, *::before, *::after {
+    /* zeminler */
+    --color-neutral-background: #000000 !important;
+    --color-neutral-background-weak: #000000 !important;
+    --color-neutral-background-weak-hover: #0a0a0a !important;
+    --color-neutral-background-pinned: #000000 !important;
+    --color-ui-canvas: #000000 !important;
+    --color-neutral-background-medium: #0a0a0a !important;
+    --color-neutral-background-strong: #0a0a0a !important;
+    --color-neutral-background-container: #0a0a0a !important;
+    --color-neutral-background-canvas: #0a0a0a !important;
+    --color-neutral-background-gilded: #0a0a0a !important;
+    --color-neutral-background-highlighted: #0a0a0a !important;
+    --color-neutral-background-hover: #161616 !important;
+    --color-neutral-background-strong-hover: #161616 !important;
+    --color-neutral-background-container-hover: #161616 !important;
+    --color-neutral-background-gilded-hover: #161616 !important;
+    --color-neutral-background-container-strong: #161616 !important;
+    --color-neutral-background-highlighted-strong: #161616 !important;
+    --color-neutral-background-selected: #222222 !important;
+    --color-neutral-background-container-strong-hover: #222222 !important;
+    --color-secondary-background: #161616 !important;
+    --color-secondary-background-hover: #222222 !important;
+    --color-secondary-background-selected: #2a2a2a !important;
+    --color-input-secondary: #0a0a0a !important;
+    --color-input-secondary-hover: #161616 !important;
+    --color-tags-neutral-background: #161616 !important;
+    --color-ui-modalbackground: #0a0a0a !important;
+    --color-tone-5: #161616 !important;
+    --color-tone-6: #0a0a0a !important;
+    --color-tone-7: #000000 !important;
+
+    /* kenarlıklar */
+    --color-neutral-border-weak: #1a1a1a !important;
+    --color-neutral-border-divider: #1a1a1a !important;
+    --color-neutral-border: #333333 !important;
+    --color-neutral-border-medium: #6a6a68 !important;
+    --color-neutral-border-strong: #f1f1ef !important;
+    --color-primary-border: #333333 !important;
+    --color-primary-border-hover: #6a6a68 !important;
+    --color-primarynext-border: #333333 !important;
+    --color-primarynext-border-hover: #6a6a68 !important;
+    --color-media-border-weak: #1a1a1a !important;
+    --color-tone-3: #333333 !important;
+    --color-tone-4: #1a1a1a !important;
+
+    /* yazılar */
+    --color-neutral-content-strong: #f1f1ef !important;
+    --color-neutral-content: #bdbdbb !important;
+    --color-neutral-content-weak: #6a6a68 !important;
+    --color-secondary: #f1f1ef !important;
+    --color-secondary-hover: #ffffff !important;
+    --color-secondary-plain: #f1f1ef !important;
+    --color-secondary-plain-hover: #ffffff !important;
+    --color-secondary-weak: #6a6a68 !important;
+    --color-secondary-plain-weak: #6a6a68 !important;
+    --color-tags-neutral-content: #bdbdbb !important;
+    --color-tags-neutral-content-weaker: #bdbdbb !important;
+    --color-tone-1: #f1f1ef !important;
+    --color-tone-2: #6a6a68 !important;
+
+    /* mavi → turuncu (link, seçili, odak) */
+    --color-primary: #ff3c05 !important;
+    --color-primary-hover: #ff6a3d !important;
+    --color-primary-plain: #ff3c05 !important;
+    --color-primary-plain-hover: #ff6a3d !important;
+    --color-primary-plain-selected: #f1f1ef !important;
+    --color-primary-visited: #a8300a !important;
+    --color-primary-plain-visited: #a8300a !important;
+    --color-primarynext-plain: #ff3c05 !important;
+    --color-primarynext-plain-hover: #ff6a3d !important;
+    --color-primarynext-plain-visited: #a8300a !important;
+    --color-primary-background-highlighted: rgba(255, 60, 5, 0.12) !important;
+    --color-interactive-focused: #ff3c05 !important;
+    --color-global-focus: #ff3c05 !important;
+
+    /* beyaz dolu butonlar (Katıl, Gönder…) → turuncu zemin, siyah yazı */
+    --color-primary-background: #ff3c05 !important;
+    --color-primary-background-hover: #e03404 !important;
+    --color-primary-background-selected: #ff3c05 !important;
+    --color-primary-onBackground: #000000 !important;
+    --color-primary-onBackground-selected: #000000 !important;
+    --color-primarynext-background: #ff3c05 !important;
+    --color-primarynext-background-hover: #e03404 !important;
+    --color-primarynext-onBackground: #000000 !important;
+    --color-brand-background: #ff3c05 !important;
+    --color-brand-background-hover: #e03404 !important;
+    --color-brand-onBackground: #000000 !important;
+    --color-primary-switchBackground-selected: #ff3c05 !important;
+    --color-primary-switchBackground-selected-hover: #e03404 !important;
+
+    /* oylar: yukarı turuncu, aşağı nötr (mor yok) */
+    --color-upvote-background: #ff3c05 !important;
+    --color-upvote-background-hover: #e03404 !important;
+    --color-upvote-onBackground: #000000 !important;
+    --color-upvote-content: #ff3c05 !important;
+    --color-upvote-plain: #ff3c05 !important;
+    --color-upvote-plain-weaker: #ff3c05 !important;
+    --color-downvote-background: #bdbdbb !important;
+    --color-downvote-background-hover: #f1f1ef !important;
+    --color-downvote-onBackground: #000000 !important;
+    --color-downvote-content: #bdbdbb !important;
+    --color-downvote-plain: #bdbdbb !important;
+    --color-downvote-plain-weaker: #6a6a68 !important;
+
+    /* köşe yarıçapları */
+    --radius-sm: 0px !important;
+    --radius-md: 0px !important;
+    --radius-lg: 0px !important;
+    --radius-full: 0px !important;
+    --radius-1: 0px !important;
+    --radius-2: 0px !important;
+    --radius-4: 0px !important;
+    --radius-5: 0px !important;
+    --radius-6: 0px !important;
+    --radius-8: 0px !important;
+    --l-curve-radius: 0px !important;
+  }
+
+  /* ETKİ: Her şey kare köşe (avatarlar dahil, diğer sitelerle aynı).
+     KANCA: GENEL * — ata içermeyen düz * (shadow DOM içindeki öğeler `html body …` ile eşleşmez).
+     KIRILIRSA: — */
+  *, *::before, *::after {
+    border-radius: 0 !important;
+  }
+
+  /* ETKİ: Reklamlar gizli: akıştaki "Tanıtılan" gönderiler, sağ sütun reklamı, yorum arası reklamlar,
+           üst çubuktaki "Reklam ver" (AD) ikonu, sol menüdeki Reklam ver / Reddit Pro bağlantıları.
+     KANCA: KALICI özel element adları (shreddit-ad-post, shreddit-sidebar-ad, shreddit-comments-page-ad)
+            + #advertise-button + ads.reddit.com href.
+     KIRILIRSA: Reklam geri gelirse İncele: reklam kutusunun element adı ne? (genelde *-ad / *-ad-*) */
+  shreddit-ad-post, shreddit-sidebar-ad, shreddit-comments-page-ad, shreddit-comment-tree-ad,
+  ad-event-status, #advertise-button, advertise-button,
+  faceplate-tracker:is([noun="advertise_menu"], [noun="reddit_pro_menu"]),
+  a[href*="ads.reddit.com"] {
+    display: none !important;
+  }
+
+  /* ETKİ: Akış arasındaki "Topluluk önerileri" kartı gizli.
+     KANCA: KALICI in-feed-community-recommendations.
+     KIRILIRSA: — */
+  in-feed-community-recommendations {
+    display: none !important;
+  }
+
+  /* ETKİ: Sol menüden Oyunlar (ve rozet) + en alttaki "Reddit, Inc. © …" yazısı gizli.
+     KANCA: KALICI li#games, games-section-badge-wrapper; telif yazısı ORTA (reddit-sidebar-nav
+            içindeki "justify-end" sütunu).
+     KIRILIRSA: Oyunlar geri gelirse İncele: menü öğesinin id'si / href'i (/games/). */
+  li#games, games-section-badge-wrapper, [data-feature="devvit-left-nav-badge"],
+  reddit-sidebar-nav div.justify-end:has(> a[href*="redditinc.com"]) {
+    display: none !important;
+  }
+
+  /* ETKİ: Sağ sütundaki "Son paylaşımlar" (Recent Posts) kutusu gizli.
+     KANCA: KALICI recent-posts özel elementi + aside.recent-posts-right-rail.
+     KIRILIRSA: Kutu geri gelirse İncele: element adı / aria-label ("Son Paylaşımlar") ne? */
+  recent-posts, aside.recent-posts-right-rail {
+    display: none !important;
+  }
+
+  /* ETKİ: Sağ sütunun altındaki yasal bağlantılar (Reddit Kuralları, Gizlilik Politikası,
+           Kullanıcı Sözleşmesi, Erişilebilirlik, "Reddit, Inc. ©") gizli.
+     KANCA: ORTA #right-sidebar-container içindeki .legal-links.
+     KIRILIRSA: Yazı geri gelirse İncele: kapsayıcı div'in sınıfı hâlâ legal-links mi? */
+  #right-sidebar-container .legal-links {
+    display: none !important;
+  }
+
+  /* ETKİ: Gönderi sayfasının sol üstündeki geri (←) butonunun zemini yok; hover'da hafif açılır.
+     KANCA: KALICI pdp-back-button shadow'undaki button[aria-label=Geri/Back] (shadow sınırı
+            seçicide aşılamadığı için doğrudan aria-label ile).
+     KIRILIRSA: Zemin geri gelirse İncele: butonun aria-label'ı ne? */
+  button:is([aria-label="Geri"], [aria-label="Back"]) {
+    --button-color-background: transparent !important;
+    background: transparent !important;
+  }
+  button:is([aria-label="Geri"], [aria-label="Back"]):hover {
+    background: #161616 !important;
+  }
+
+  /* ETKİ: Gönderi/yorum eylem çubuğundaki butonların (oy, yorum, repost, Paylaş) gri zemini yok;
+           hover'da hafif açılır. Oy verilince turuncu (upvote) zemin yine gelir.
+     KANCA: GENEL --color-button-secondary-background değişkeni, yalnızca KALICI shreddit-post /
+            shreddit-comment / shreddit-comment-action-row altında (shadow'a miras geçer).
+     KIRILIRSA: Zemin geri gelirse İncele: butonun zemini hangi var(--color-button-…)'dan geliyor? */
+  :is(shreddit-post, shreddit-comment, shreddit-comment-action-row) {
+    --color-button-secondary-background: transparent !important;
+    --color-button-secondary-background-hover: #161616 !important;
+  }
+
+  /* ETKİ: Zeminsiz butonlara hover'da #333 çerçeve (outline → yer kaplamaz, layout kaymaz):
+           eylem çubuğu (oy grubu bütün olarak, yorum, repost, Paylaş) ve geri butonu.
+     KANCA: ORTA .rpl-vote-button-group / button.rpl-cab (RPL "content action button") +
+            KALICI aria-label=Geri/Back.
+     KIRILIRSA: Çerçeve çıkmazsa İncele: butonun sınıfı hâlâ rpl-cab mı? */
+  :is(.rpl-vote-button-group, button.rpl-cab, button[aria-label="Geri"], button[aria-label="Back"]):hover {
+    outline: 1px solid #333333 !important;
+    outline-offset: -1px !important;
+  }
+
+  ::selection { background: #ff3c05; color: #000000; }
+}

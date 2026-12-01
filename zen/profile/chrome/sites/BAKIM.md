@@ -10,8 +10,10 @@ Dotfiles kopyası: `~/dotfiles/zen/profile/chrome/` (zen/backup.sh ile de alın�
 | `whatsapp.css` | web.whatsapp.com |
 | `chatgpt.css` | chatgpt.com |
 | `google.css` | google.com(.tr) ana sayfa + /search (Maps/Gmail hariç), ayrıca Görseller bloğu |
+| `twitter.css` | x.com / twitter.com — atomik `.r-…` renk sınıfları + inline `style` renkleri → palet |
+| `reddit.css` | reddit.com (yeni arayüz) — `--color-*` / `--radius-*` değişkenleri her öğede ezilir; reklam, Oyunlar, Reklam ver gizli |
 | `common.css` | ortak hover/seçili/odak çerçevesi kuralı (4 site) |
-| `font.css` | Space Grotesk (4 site) |
+| `font.css` | Space Grotesk (5 site) |
 
 Palet: bg `#000` · yüzey `#0a0a0a` / `#161616` · kenarlık `#333` (silik `#202020`, `#1a1a1a`)
 · yazı `#f1f1ef` / `#bdbdbb` / soluk `#6a6a68` · vurgu `#ff3c05` (koyu `#a8300a`) · köşe 0.
@@ -50,6 +52,10 @@ Palet: bg `#000` · yüzey `#0a0a0a` / `#161616` · kenarlık `#333` (silik `#20
 - WhatsApp: tamamen `x…` sınıflı; tüm kurallar `data-testid` / `aria-label` / `data-icon`'a dayanıyor.
   "You:" / "Siz:" etiketi dil değişirse giden balon kuralı kırılır.
 - ChatGPT: CSS-module sınıfları (`LeftPanel-e8ghK3` gibi son eki değişir) → `[class*="LeftPanel"]` ile tutuldu.
+- X: `.r-xxxx` sınıfları değerin hash'i (aynı renk = aynı sınıf), deploy'da değişmez ama X paletini
+  değiştirirse yeni sınıf çıkar → styleSheets'ten `rgb(...)` değeriyle ara. Bazı renkler inline `style`'da.
+- Reddit: renkler `--color-*` değişkenleri (koyu tema iç öğelerde yeniden tanımlı → `*` üzerinde ezildi).
+  Bileşenler shadow DOM'da: `html body …` ataya bağlı seçiciler shadow içine ulaşmaz → düz `*` / element adı kullan.
 - YouTube: eski `yt-spec-button-shape-next--tonal` ↔ yeni `ytSpecButtonShapeNextTonal` ikisi de yazıldı.
 
 ## Gri tarayıcı (konsol snippet'i)
