@@ -1,0 +1,244 @@
+/**
+ * @name Obel
+ * @description Obel paleti: siyah zemin, #0a0a0a/#161616 yüzeyler, #333 çerçeveler, turuncu #ff3c05 vurgu, keskin köşeler. Zen site temalarıyla aynı dil.
+ * @author xava
+ * @version 1.0.0
+ */
+
+/* Bakım: Discord'un "visual refresh" arayüzü neredeyse tamamen CSS değişkenleriyle
+   boyanıyor → sınıf adı yerine değişkenleri eziyoruz (sınıf adları her sürümde değişir,
+   değişken adları değişmez). Bir yer bozulursa: Discord'u --remote-debugging-port ile aç,
+   öğeyi incele, rengi veren var(--…)'ı bul ve aşağıdaki uygun gruba ekle.
+   Hover kuralı: turuncu YOK, zemin hafifçe açılır (#161616 → #222). Turuncu sadece
+   vurgu: birincil buton, link, seçim/odak, bahsetme. */
+
+:root,
+:is(.theme-dark, .theme-darker, .theme-midnight),
+.visual-refresh:is(.theme-dark, .theme-darker, .theme-midnight),
+.visual-refresh :is(.theme-dark, .theme-darker, .theme-midnight) {
+  /* ── zeminler ── */
+  --background-base-lowest: #000000 !important;
+  --background-base-lower: #000000 !important;
+  --background-base-low: #000000 !important;
+  --background-surface-high: #0a0a0a !important;
+  --background-surface-higher: #0a0a0a !important;
+  --background-surface-highest: #161616 !important;
+  --background-accent: #161616 !important;
+  --background-secondary-alt: #0a0a0a !important;
+  --app-frame-background: #000000 !important;
+  --channel-background-default: #000000 !important;
+  --chat-background: #000000 !important;
+  --chat-background-default: #0a0a0a !important;
+  --card-background-default: #0a0a0a !important;
+  --card-primary-pressed-bg: #161616 !important;
+  --card-secondary-bg: #161616 !important;
+  --card-secondary-pressed-bg: #222222 !important;
+  --input-background-default: #0a0a0a !important;
+
+  /* yarı saydam "mod" katmanları: siyah üstünde #0a0a0a/#161616/#222/#2a2a2a'ya denk gelen
+     YARI SAYDAM beyaz. Opak yapılırsa GIF/resim hover'ında görselin üstünü gri kaplıyor. */
+  --background-mod-muted: rgba(255, 255, 255, 0.04) !important;
+  --background-mod-subtle: rgba(255, 255, 255, 0.086) !important;
+  --background-mod-normal: rgba(255, 255, 255, 0.133) !important;
+  --background-mod-strong: rgba(255, 255, 255, 0.165) !important;
+
+  /* ── hover / seçili: hafif açılan zemin ── */
+  --interactive-background-default: transparent !important;
+  --interactive-background-hover: rgba(255, 255, 255, 0.086) !important;
+  --interactive-background-active: rgba(255, 255, 255, 0.133) !important;
+  --interactive-background-selected: rgba(255, 255, 255, 0.133) !important;
+  --message-background-hover: #0a0a0a !important;
+
+  /* ── kenarlıklar: ayraçlar silik, kutular #333 ── */
+  --app-frame-border: #1a1a1a !important;
+  --border-subtle: #1a1a1a !important;
+  --border-muted: #1a1a1a !important;
+  --border-normal: #333333 !important;
+  --border-strong: #444444 !important;
+  --chat-border: #1a1a1a !important;
+  --card-border-default: #333333 !important;
+  --input-border-default: #333333 !important;
+  --input-border-hover: #444444 !important;
+  --input-border-active: #ff3c05 !important;
+  --border-focus: #ff3c05 !important;
+
+  /* ── metin ── */
+  --text-strong: #ffffff !important;
+  --text-default: #e8e8e8 !important;
+  --text-subtle: #a0a0a0 !important;
+  --text-muted: #777777 !important;
+  --chat-text-muted: #777777 !important;
+  --input-text-default: #e8e8e8 !important;
+  --input-placeholder-text-default: #666666 !important;
+  --channel-text-area-placeholder: #666666 !important;
+  --interactive-text-default: #a0a0a0 !important;
+  --interactive-text-active: #ffffff !important;
+  --interactive-icon-default: #a0a0a0 !important;
+  --interactive-icon-hover: #ffffff !important;
+  --interactive-icon-active: #ffffff !important;
+  --interactive-muted: #444444 !important;
+  --channel-icon: #777777 !important;
+  --input-icon-default: #a0a0a0 !important;
+
+  /* ── turuncu vurgu (Discord moru yerine) ── */
+  --brand-500: #ff3c05 !important;
+  --brand-530: #e03404 !important;
+  --brand-560: #c22d03 !important;
+  --brand-50a: rgba(255, 60, 5, 0.5) !important;
+  --brand-55a: rgba(255, 60, 5, 0.55) !important;
+  --background-brand: #ff3c05 !important;
+  --text-brand: #ff3c05 !important;
+  --text-link: #ff3c05 !important;
+  --control-brand-foreground: #ff3c05 !important;
+  --control-brand-foreground-new: #ff3c05 !important;
+  --control-primary-background-default: #ff3c05 !important;
+  --control-primary-background-hover: #e03404 !important;
+  --control-primary-background-active: #c22d03 !important;
+  --control-primary-border-default: transparent !important;
+  --control-primary-border-hover: transparent !important;
+  --control-primary-border-active: transparent !important;
+  --control-primary-text-default: #000000 !important;
+  --control-primary-text-hover: #000000 !important;
+  --control-primary-text-active: #000000 !important;
+  --control-primary-icon-default: #000000 !important;
+  --control-primary-icon-hover: #000000 !important;
+  --control-primary-icon-active: #000000 !important;
+  --interactive-accent-background-default: #161616 !important;
+  --interactive-accent-background-hover: #ff3c05 !important;
+  --interactive-accent-background-selected: #ff3c05 !important;
+  --interactive-accent-background-active: #e03404 !important;
+  --mention-background: rgba(255, 60, 5, 0.18) !important;
+  --mention-foreground: #ff6a3d !important;
+  --message-highlight-background-default: rgba(255, 60, 5, 0.08) !important;
+  --message-highlight-background-hover: rgba(255, 60, 5, 0.12) !important;
+
+  /* ── ses ekranlarındaki animasyonlu mor/pembe gradyan (canvas bu değişkenleri JS ile
+        okuyor; "Participants without video are hidden" geçişinde flaşlıyordu) → siyah ── */
+  --bg-animated-gradient-background-indigo-1: #000000 !important;
+  --bg-animated-gradient-background-indigo-2: #000000 !important;
+  --bg-animated-gradient-background-pink-1: #000000 !important;
+  --bg-animated-gradient-background-not-black: #000000 !important;
+  --bg-animated-gradient-background-indigo-1-hsl: 0 0% 0% !important;
+  --bg-animated-gradient-background-indigo-2-hsl: 0 0% 0% !important;
+  --bg-animated-gradient-background-pink-1-hsl: 0 0% 0% !important;
+  --bg-animated-gradient-background-not-black-hsl: 0 0% 0% !important;
+
+  /* ── keskin köşeler (yuvarlak avatar/durum noktası --radius-round ile kalır) ── */
+  --radius-xs: 0px !important;
+  --radius-sm: 0px !important;
+  --radius-md: 0px !important;
+  --radius-lg: 0px !important;
+  --radius-xl: 0px !important;
+  --radius-xxl: 0px !important;
+}
+
+/* Yazı tipi: Zen site temalarıyla aynı (Space Grotesk, ~/.local/share/fonts).
+   Kod blokları monospace kalır. */
+:root {
+  --font-primary: "Space Grotesk", sans-serif !important;
+  --font-display: "Space Grotesk", sans-serif !important;
+  --font-headline: "Space Grotesk", sans-serif !important;
+}
+
+/* Sabit yazılmış köşeler (kartlar 8/16px vb.) de keskin. Avatar, sunucu ikonu, durum
+   noktası ve anahtarlar SVG maskesiyle çiziliyor → border-radius'tan etkilenmiyor. */
+*:not([class*="spinner" i], [class*="spinner" i] *) { border-radius: 0 !important; }
+
+/* Turuncu zeminli öğelerde yazı/ikon siyah (Zen'deki birincil butonlar gibi).
+   KANCA: sınıf öneki (hash'li son ek her sürümde değişir, önek kalır). */
+[class*="addFriend_"],
+[data-list-item-id="guildsnav___home"] [class*="selected_"] [class*="childWrapper_"],
+[data-list-item-id="guildsnav___home"][class*="selected_"] [class*="childWrapper_"] {
+  color: #000000 !important;
+}
+
+/* Sol sunucu listesi: ikonlar SVG maskesiyle (squircle/daire) kırpılıyor → maske yok, kare.
+   (Okunmamış/bahsetme rozetinin ikondan oyduğu boşluk da gider; rozet yine üstte görünür.) */
+nav[class*="guilds_"] foreignObject { mask: none !important; }
+
+/* Sol alttaki kullanıcı paneli: avatar ve durum noktası SVG maskesiyle daire çiziliyor
+   (konuşurken çıkan yeşil halka da maskenin içinde) → maske yok, kare. Durum noktası düz
+   kare; avatardan oyulan boşluğu panel zemini (#000) renginde kenarlık taklit ediyor. */
+section[class*="panels_"] svg[class*="mask_"] foreignObject { mask: none !important; }
+section[class*="panels_"] svg[class*="mask_"] rect[mask*="svg-mask-status"] {
+  mask: none !important;
+  stroke: #000000;
+  stroke-width: 3px;
+}
+
+/* Ses kanalı ekranındaki mor/mavi nabız gradyanı (canvas animasyonu) gizli → siyah zemin. */
+[class*="pulseGradient_"] { display: none !important; }
+/* Kanala girerken (kimse yokken) bir anlığına çıkan "Participants without video are
+   currently hidden" ekranının arkasındaki mor/lacivert bulanık elipsler. */
+[class*="gradientBackground_"]:has(> [class*="Ellipse_"]) { display: none !important; }
+
+/* Seste tek başınayken çıkan tanıtım kutusu: kutu, yazı ve "Invite to Voice / Choose
+   Activity" butonları kalır; mor radial gradyan → siyah, #333 çerçeve, kaplumbağa/kupa
+   çizimi gizli (buton ikonları hariç tüm görseller). */
+[class*="singleUserRoot_"] {
+  background: #000000 !important;
+  border: 1px solid #333333 !important;
+}
+[class*="singleUserRoot_"] :is(img, video, canvas, svg, [style*="background-image"]):not(button, button *) {
+  display: none !important;
+}
+
+/* Sol sunucu listesinin altındaki Discover (pusula) butonu gizli. */
+[class*="listItem_"]:has(> * [data-list-item-id="guildsnav___guild-discover-button"]),
+[class*="listItem_"]:has([data-list-item-id="guildsnav___guild-discover-button"]) { display: none !important; }
+
+/* Başlık çubuğunun ortasındaki sayfa adı ("Friends", "sunucu"…) gizli. Çubuğun kendisi
+   pencere sürükleme alanı olduğu için kalıyor, sadece içindeki yazı görünmez. */
+[class*="bar_"]:has(> [class*="trailing_"]) > [class*="title_"] > * { visibility: hidden !important; }
+
+/* DM listesinin üstü komple gizli: "Find or start a conversation" araması, Friends, Nitro,
+   Shop, Quests ve altlarındaki ayraç. (Arkadaş listesine sol üstteki Discord ikonu götürür.) */
+nav[class*="privateChannels_"] > [class*="searchBar_"],
+nav[class*="privateChannels_"] ul > :has(a:is([href="/channels/@me"], [href="/store"], [href="/shop"], [href="/quest-home"])),
+nav[class*="privateChannels_"] ul > [class*="sectionDivider_"] { display: none !important; }
+
+/* Sunucu kanal listesinin üstündeki Events / Server Boosts satırları gizli (gerçek kanallar
+   link sınıfıyla, bunlar basicChannelRowLink ile çiziliyor). */
+#channels li:has([class*="basicChannelRowLink_"]) { display: none !important; }
+
+/* ── Nitro kozmetikleri herkesten kaldırılır (NoProfileThemes eklentisi sadece profil temasını
+   alıyor; geri kalanı burada) ── */
+/* avatar süsleri (avatarın etrafındaki halka/çerçeve) */
+img[class*="avatarDecoration_"], [class*="avatarDecorationImage_"] { display: none !important; }
+/* isim arkası plakalar (DM/üye listesi satır arka planı) ve genel olarak Nitro mağazasından
+   gelen tüm kozmetik görseller (cdn …/collectibles-shop/) + gradyanlı kapları */
+[class*="nameplateContainer_"], [class*="nameplate_"],
+img[src*="/collectibles-shop/"], video[src*="/collectibles-shop/"],
+/* gradyanlı plaka kabı SADECE listelerde: mesaj gövdesi de yazarın avatar süsünü doğrudan
+   içerdiği için genel :has() mesajları komple gizliyordu */
+:is(nav[class*="privateChannels_"], [class*="members_"], #channels) :has(> img[src*="/collectibles-shop/"]) { display: none !important; }
+/* profil efektleri (profil kartının üstündeki animasyon) */
+[class*="profileEffects_"] { display: none !important; }
+/* profil bannerı: resim yok, düz yüzey (avatar bannerın üstüne bindiği için alan kalıyor) */
+:is(.user-profile-popout, [class*="user-profile"], [class*="userProfile"]) [class*="banner_"] {
+  background-image: none !important;
+  background-color: #161616 !important;
+}
+/* isim stilleri: özel yazı tipleri normal fonta, efektler (gradyan, neon, prism, toon, pop,
+   gummy…) düz renge döner */
+[class*="dnsFont_"] {
+  font-family: "Space Grotesk", sans-serif !important;
+  letter-spacing: normal !important;
+}
+[class*="showEffect_"], [class*="showEffect_"] * {
+  background-image: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
+  filter: none !important;
+  animation: none !important;
+  color: inherit !important;
+}
+[class*="showEffect_"] *::before, [class*="showEffect_"] *::after { display: none !important; }
+
+/* Başlık çubuğu: sol üstteki ileri/geri butonları ve sağ üstteki yardım (?) gizli. */
+[class*="backForwardButtons_"],
+[class*="trailing_"] a[href^="https://support.discord.com"] { display: none !important; }
+
+/* Seçim rengi */
+::selection { background: rgba(255, 60, 5, 0.35); }

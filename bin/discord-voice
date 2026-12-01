@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""Discord ses kontrolü — Vencord xavaDiscordHandler eklentisinin soketine komut yollar.
+
+    discord-voice mute     # mikrofonu aç/kapat (GNOME: Alt+X)
+    discord-voice deafen   # sağırlaştır aç/kapat
+    discord-voice state    # muted / unmuted / deafened
+"""
+import os
+import socket
+import sys
+
+cmd = sys.argv[1] if len(sys.argv) > 1 else "mute"
+if cmd not in ("mute", "deafen", "state"):
+    sys.exit(__doc__)
+
+path = os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "xava-discord.sock")
+try:
+    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
+        s.settimeout(3)
+        s.connect(path)
+        s.sendall(cmd.encode() + b"\n")
+        reply = s.makefile().readline().strip()
+except OSError as e:
+    sys.exit(f"Discord'a ulaşılamadı ({path}): {e}. Discord açık ve Vencord kurulu mu?")
+
+print(reply)
+sys.exit(1 if reply.startswith("error") else 0)

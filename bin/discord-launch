@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Discord'u açmadan önce Vencord'u (gerekirse) yeniden enjekte eder — Discord her
+# güncellemede ~/.config/discord/app-<sürüm>/ açıp Vencord'u söküyor. desktop/discord.desktop kullanır.
+#
+# --ozone-platform=x11: Discord frame:false pencere açıyor; native Wayland'de Electron bu
+# pencereye kendi hafif yuvarlak köşesini/gölgesini çiziyor (CSS'le ulaşılamıyor). XWayland'de
+# pencere kenarını GNOME (rounded-window-corners, yarıçap 0) çiziyor → keskin köşe.
+# Bulanıklık olursa: DISCORD_WAYLAND=1 discord-launch
+"$HOME/dotfiles/discord/inject.sh" >/dev/null 2>&1 || true
+flags=()
+[[ ${DISCORD_WAYLAND:-0} == 1 ]] || flags+=(--ozone-platform=x11)
+exec /usr/bin/discord "${flags[@]}" "$@"
