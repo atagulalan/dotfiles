@@ -7,11 +7,28 @@ kuruluma tek komut:
 curl -fsSL https://raw.githubusercontent.com/atagulalan/dotfiles/main/bootstrap.sh | bash
 ```
 
-`bootstrap.sh` sırasıyla: gereksinimleri kurar (git, stow, paru) → repo'yu
-`~/dotfiles`'a klonlar → paketleri kurar (Enter = hepsi) → config'leri stow ile
-symlink'ler → bin/desktop/mimeapps ekstralarını bağlar → GNOME eklentileri +
-dconf ayarları + temalar/arkaplanı yükler → Zen Browser profilini geri yükler →
-oturumu kapatmayı teklif eder.
+Akış:
+
+1. **Başta bütün sorular:** sudo şifresi, opsiyonel bileşenler (zapret,
+   WireGuard, Home Assistant, immich, ollama, sanallaştırma, monochi), onay modu
+   ve secrets arşivi + şifresi (hemen doğrulanır). Sonrası gözetimsiz akar.
+2. **Adımlar bağımlılık sırasıyla:** sistem güncelleme → secrets → paketler →
+   stow → bin/kısayollar → monochi → mise/omf → GNOME → zapret → /etc
+   (`etc/restore.sh`, sonunda DNS kontrolü) → WireGuard → kullanıcı servisleri
+   → docker (`docker/up.sh`) → Zen. Ağ işlemleri tekrar denenir.
+   - Başka adımların bağlı olduğu bir adım patlarsa **hemen sorar**: tekrar
+     dene / kabuk açıp düzelt / atla / çık.
+   - Opsiyonel adım patlarsa not alır, devam eder.
+3. **Sonda özet:** adım durumları, bilgi notları ve elle yapılacaklar (WireGuard
+   QR, HA yedeği + anahtarı, immich veritabanı, dual boot), yeniden başlatma
+   teklifi. Özet `~/dotfiles-kurulum-ozeti.txt`'ye, tam log
+   `~/.local/state/dotfiles-bootstrap/`'a yazılır.
+
+Tamamlanan adımlar işaretlenir; tekrar çalıştırınca kaldığı yerden devam eder
+(`./bootstrap.sh --reset` baştan). GNOME oturumundaki Terminal'den çalıştır.
+Paket satırlarındaki `@bileşen` etiketi (ör. `ollama-cuda @ollama`), o bileşen
+seçilmezse paketi atlar. Ortak yardımcılar (`ask`, `note`, `post`, `retry`):
+`lib.sh`.
 
 ## Scriptler
 
@@ -27,8 +44,15 @@ oturumu kapatmayı teklif eder.
 | `gnome/sync-extensions.sh` | Özel (fork) eklentileri lokalden repo'ya senkronlar (`--commit`) |
 | `zen/backup.sh` | Zen profili: eklentiler, ayarlar, zen mod/kısayolları, yer imi yedekleri |
 | `zen/restore.sh` | Zen profilini yeni makineye kurar (Zen kapalıyken) |
-| `etc/backup.sh` | /etc ve /opt konfigleri: coolercontrol, ollama override'ı, zapret config |
-| `etc/restore.sh` | Yukarıdakileri geri yükler (sudo; ollama'da kullanıcı adı/home uyarlanır) |
+| `etc/backup.sh` | /etc ve /opt konfigleri: coolercontrol, ollama override'ı, zapret config, `etc/root.list`'teki sistem dosyaları, fstab ek satırları, `/etc/default/limine` (UUID, ev dizini ve kullanıcı adı yer tutucuya çevrilir) |
+| `etc/restore.sh` | Yukarıdakileri geri yükler (sudo). Şablonlu her dosyada yer tutucular o makineye göre doldurulur, fark gösterilip onay sorulur (Enter = evet, eskisi `.bak-<tarih>`); ardından servisler, gruplar, fstab mount'ları, `limine-update` |
+| `etc/root.list` | Repoya alınan sistem dosyaları (dnscrypt, resolved, keyd, docker, samba, gdm, ufw, udev, v4l2loopback, Pi paylaşımı): yol, mod, gereken paket, değişince yeniden başlayacak servis |
+| `etc/services.txt`, `etc/groups.txt` | Restore'un açtığı servisler ve kullanıcıyı eklediği gruplar |
+| `etc/fstab.extra` | fstab'ın kurulumun yazmadığı ek satırları (immich diski etiketle, docker bind mount'ları) |
+| `etc/zapret/install.sh` | zapret'i bol-van'ın v72.12 sürümünden (SHA256 sabit) `/opt/zapret`'e kurar, repodaki config'i koyar, servisleri açar. `etc/restore.sh` zapret yoksa bunu teklif eder. keift kurulum script'i bilerek kullanılmaz: dnscrypt ayarının üzerine yazıp dnsd kuruyor |
+| `docker/up.sh` | Konteynerleri kurar: immich (`~/immich`'e compose symlink'leri, `.env` secrets'tan) ve Home Assistant (`~/.homeassistant`). Var olan konteynere dokunmaz; veritabanı/HA boş başlarsa geri yükleme adımlarını yazar |
+| `wireguard-iphone/` | iPhone WireGuard tüneli + reklam engelleme scriptleri ve README'si (anahtarlar repoda yok) |
+| `etc/hwtemplate.sh` | `UUID=`/`PARTUUID=` ↔ `{{UUID:/mount}}` / `{{UUID:LABEL=x}}`, `$HOME` ↔ `{{HOME}}`, kullanıcı ↔ `{{USER}}` çevirici: `encode [--by-label]`, `decode`, `diff <şablon> <hedef>` (dokunmaz), `apply` (fark + onay + `.bak` yedek) |
 | `secrets/backup.sh` | Repoya girmeyenleri (`secrets/paths.txt`: ssh/gpg, token'lar, Zen şifre/çerez/geçmiş, wifi) şifreli `~/secrets-<tarih>.tar.gpg` yapar |
 | `secrets/restore.sh` | Arşivi açıp yerine koyar (`--list` sadece içeriği gösterir); `bootstrap.sh` yolunu sorar |
 
@@ -58,7 +82,10 @@ oturumu kapatmayı teklif eder.
 
 ## Notlar
 
-- **Repo public** — secret içeren hiçbir şey commit'lenmez. Zen yedeği beyaz
+- **Repo public** — secret içeren hiçbir şey commit'lenmez. `githooks/pre-commit` her commit'te
+  (backup.sh dahil) hassas dosya adlarını ve token/anahtar kalıplarını tarar,
+  bulursa commit'i durdurur (`bootstrap.sh` `core.hooksPath`'i kaydeder).
+  Stow'lanan klasörlere uygulamaların yazdığı gizli dosyalar `.gitignore`'da. Zen yedeği beyaz
   liste ile alınır: şifreler, geçmiş, çerezler, site verileri, yer imleri,
   açık tabler/space'ler ve ziyaret edilen alan adlarını içeren dosyalar
   (`content-prefs.sqlite`, `permissions.sqlite`) **hariçtir**.

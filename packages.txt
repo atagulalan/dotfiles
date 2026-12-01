@@ -2,7 +2,9 @@
 # Format: [Group] headers, one package per line, '#' for comments.
 # Base system, drivers, kernels, and desktop-environment packages are
 # intentionally excluded — the CachyOS installer handles those.
-# AUR packages are fine here too; the installer uses paru for everything.
+# AUR packages are fine here too (built one by one with paru).
+# Component tags: 'pkg @ollama' -> skipped if that component is deselected
+# in bootstrap.sh (DOTFILES_SKIP).
 
 [CLI essentials]
 yay
@@ -16,6 +18,7 @@ plocate
 pv
 stow
 just
+uv                         # tapo/isik scriptleri (uv run --script)
 dos2unix
 wget
 zip
@@ -29,6 +32,7 @@ github-cli
 docker
 docker-buildx
 docker-compose
+nvidia-container-toolkit   # docker NVIDIA runtime (immich CUDA/NVENC)
 meld
 ghex
 d-spy
@@ -55,6 +59,7 @@ spotify-launcher
 obs-studio-browser
 obs-vkcapture
 obs-gnome-screencast
+v4l2loopback-dkms          # OBS sanal kamera
 
 [Gaming]
 steam
@@ -75,6 +80,7 @@ evtest
 obsidian
 cursor-bin
 llmfit-bin
+ollama-cuda @ollama        # servis ayari: etc/ollama/override.conf
 
 [Desktop extras]
 angrysearch
@@ -83,6 +89,16 @@ gnome-tweaks
 dconf-editor
 gnome-boxes
 
+[Virtualization]
+libvirt @virt
+qemu-desktop @virt
+virt-manager @virt
+
 [Network & VPN]
 dnscrypt-proxy
 ufw
+wireguard-tools @wireguard # wireguard-iphone/
+qrencode @wireguard        # WireGuard QR kodu
+bind                       # dig (dnscrypt/WireGuard testleri)
+nftables                   # nft (zapret, WireGuard NAT)
+samba                      # ~/shared paylasimi (etc/root/etc/samba)

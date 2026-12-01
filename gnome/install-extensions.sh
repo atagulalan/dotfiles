@@ -2,6 +2,7 @@
 # GNOME eklentilerini extensions.gnome.org'dan indirip kurar.
 # Etkinleştirme dconf'tan gelir (restore.sh), oturum yenileyince aktifleşir.
 set -uo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
 
 UUIDS=(
     blur-my-shell@aunetx
@@ -27,7 +28,7 @@ for uuid in "${UUIDS[@]}"; do
         ok=$((ok + 1))
         continue
     fi
-    json=$(curl -fsSG "https://extensions.gnome.org/extension-info/" \
+    json=$(retry 3 curl -fsSG "https://extensions.gnome.org/extension-info/" \
         --data-urlencode "uuid=$uuid" \
         --data-urlencode "shell_version=$ver" 2>/dev/null) || json=""
     dl=$(printf '%s' "$json" | grep -o '"download_url": *"[^"]*"' | cut -d\" -f4)
@@ -37,7 +38,7 @@ for uuid in "${UUIDS[@]}"; do
         continue
     fi
     tmp=$(mktemp --suffix=.shell-extension.zip)
-    if curl -fsSL "https://extensions.gnome.org$dl" -o "$tmp" &&
+    if retry 3 curl -fsSL "https://extensions.gnome.org$dl" -o "$tmp" &&
         gnome-extensions install --force "$tmp" &>/dev/null; then
         echo "+ $uuid kuruldu"
         ok=$((ok + 1))
@@ -67,5 +68,5 @@ echo
 echo "$ok kuruldu/mevcut, ${#fail[@]} basarisiz."
 if ((${#fail[@]})); then
     printf '  eksik: %s\n' "${fail[@]}"
-    echo "  (bunlari manuel kur veya UUID listesinden cikar)"
+    note "GNOME eklentileri kurulamadi: ${fail[*]} (elle kur ya da gnome/install-extensions.sh listesinden cikar)"
 fi

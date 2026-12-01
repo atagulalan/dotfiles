@@ -1,0 +1,22 @@
+# Repoya alinan sistem dosyalari. etc/backup.sh bunlari etc/root/<yol> altina
+# kopyalar (UUID / ev dizini / kullanici adi yer tutucuya cevrilerek);
+# etc/restore.sh her birinin farkini gosterip onay sorar.
+#
+# yol                                        mod  paket (kurulu degilse atlanir; - = sart yok)  degisince yeniden baslatilacak servis
+/etc/dnscrypt-proxy/dnscrypt-proxy.toml      644  dnscrypt-proxy     dnscrypt-proxy.service
+/etc/systemd/resolved.conf                   644  systemd            systemd-resolved.service
+/etc/keyd/default.conf                       644  keyd               keyd.service
+/etc/docker/daemon.json                      644  docker             docker.service
+/etc/samba/smb.conf                          644  samba              smb.service
+/etc/gdm/custom.conf                         644  gdm                -
+/etc/default/ufw                             644  ufw                ufw.service
+/etc/ufw/ufw.conf                            644  ufw                ufw.service
+/etc/ufw/user.rules                          644  ufw                ufw.service
+/etc/ufw/user6.rules                         644  ufw                ufw.service
+/etc/udev/rules.d/50-qmk.rules               644  -                  -
+/etc/udev/rules.d/92-viia.rules              644  -                  -
+/etc/modprobe.d/v4l2loopback.conf            644  v4l2loopback-dkms  -
+/etc/modules-load.d/v4l2loopback.conf        644  v4l2loopback-dkms  -
+/etc/sysctl.d/99-rpi-share.conf              644  -                  -
+/usr/local/sbin/rpi-share-fw.sh              755  iptables           -
+/etc/systemd/system/rpi-share-fw.service     644  iptables           -

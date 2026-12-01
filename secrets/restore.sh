@@ -2,7 +2,10 @@
 # backup.sh ile alinan sifreli secrets arsivini yerine acar.
 # Kullanim: ./restore.sh <secrets-....tar.gpg> [--list]
 #   --list  sadece icerigi gosterir, hicbir sey yazmaz.
+# SECRETS_PASS_FD=<n> verilirse sifre sormak yerine o dosya tanimlayicisindan
+# okunur (bootstrap.sh sifreyi basta bir kez sorup dogruluyor).
 set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
 
 ARCHIVE="${1:?Kullanim: $0 <arsiv.tar.gpg> [--list]}"
 LIST="${2:-}"
@@ -12,7 +15,12 @@ STAGE="$(mktemp -d)"
 chmod 700 "$STAGE"
 trap 'rm -rf "$STAGE"' EXIT
 
-read -rsp "Arsiv sifresi: " p; echo
+if [[ -n ${SECRETS_PASS_FD:-} ]]; then
+    IFS= read -r p <&"$SECRETS_PASS_FD"
+else
+    read -rsp "Arsiv sifresi: " p
+    echo
+fi
 gpg --batch --quiet --no-symkey-cache --pinentry-mode loopback \
     --passphrase-fd 3 -d "$ARCHIVE" 3<<<"$p" | tar -C "$STAGE" -xf - ||
     { echo "Acilamadi (sifre yanlis olabilir)." >&2; exit 1; }
@@ -34,10 +42,11 @@ if [[ -f $STAGE/home.tar ]]; then
 fi
 
 if [[ -f $STAGE/root.tar ]]; then
-    read -rp "Sistem dosyalari (/etc, sudo ister) yuklensin mi? [Y/n] " a
-    if [[ ! $a =~ ^[nN] ]]; then
+    if ask "Sistem dosyalari (/etc, sudo ister) yuklensin mi?"; then
         sudo tar -C / --same-owner -xpf "$STAGE/root.tar"
-        echo "Sistem dosyalari yuklendi (NetworkManager/coolercontrol icin servisleri yeniden baslat)."
+        # Wi-Fi baglantilari hemen gorunsun
+        command -v nmcli &>/dev/null && sudo nmcli connection reload 2>/dev/null || true
+        echo "Sistem dosyalari yuklendi."
     fi
 fi
 

@@ -1,0 +1,17 @@
+# Yeni makinede etkinlestirilecek sistem servisleri (etc/restore.sh).
+# Birim dosyasi olmayan (paketi kurulmamis) satirlar atlanir; zaten aciksa sorulmaz.
+# wg-quick@wg0 burada yok: wireguard-iphone/kur.sh anahtar uretip kendisi acar.
+# coolercontrold burada yok: restore.sh'in coolercontrol bolumu aciyor.
+docker.service
+keyd.service
+dnscrypt-proxy.service
+systemd-resolved.service
+ufw.service
+smb.service
+nmb.service
+libvirtd.service
+zapret.service
+zapret-list-update.timer
+rpi-share-fw.service
+ollama.service
+fstrim.timer

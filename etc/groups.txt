@@ -1,0 +1,15 @@
+# Kullanicinin ek gruplari (etc/restore.sh, sistemde olmayanlar atlanir).
+# Kurulumun varsayilan verdigi gruplar (wheel, users, sys, network...) burada yok.
+# disk: ham disk erisimi verir (dd/partition araclari sudosuz). Istemezsen sil.
+docker
+libvirt
+ollama
+nopasswdlogin
+video
+audio
+input
+storage
+lp
+rfkill
+fido
+disk

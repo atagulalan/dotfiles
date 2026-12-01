@@ -1,0 +1,17 @@
+# Home Assistant (konteyner). Ayarlar/veri: ~/.homeassistant -> /config
+# docker/up.sh HA_CONFIG'i ayarlayip calistirir; elle:
+#   HA_CONFIG=~/.homeassistant docker compose -f docker/homeassistant/docker-compose.yml up -d
+# Ilk acilista "yedekten geri yukle" -> ~/.homeassistant/backups'taki .tar
+# (secrets arsivinden gelir) + HA sifreleme anahtari (sifre yoneticisinde).
+name: homeassistant
+
+services:
+  homeassistant:
+    container_name: homeassistant
+    image: ghcr.io/home-assistant/home-assistant:stable
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Istanbul
+    volumes:
+      - ${HA_CONFIG:?HA_CONFIG ayarlanmali}:/config

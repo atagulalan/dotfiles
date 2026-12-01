@@ -1,0 +1,14 @@
+{
+    "builder": {
+        "gc": {
+            "defaultKeepStorage": "10GB",
+            "enabled": true
+        }
+    },
+    "runtimes": {
+        "nvidia": {
+            "args": [],
+            "path": "nvidia-container-runtime"
+        }
+    }
+}

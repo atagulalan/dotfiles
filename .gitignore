@@ -5,3 +5,26 @@ gnome/extensions/*/icons/monochi
 # Sifreli secrets arsivi asla repoya girmez
 secrets-*.tar.gpg
 *.tar.gpg
+
+# Uygulamalarin stow'lanan klasorlere calisirken yazdigi gizli/makineye ozel dosyalar.
+# (Klasor repoya tek parca baglandiginda dosyalar repo icine duser.)
+sunshine/.config/sunshine/credentials/
+sunshine/.config/sunshine/sunshine_state.json
+sunshine/.config/sunshine/*.log
+obs-studio/.config/obs-studio/basic/profiles/*/service.json
+obs-studio/.config/obs-studio/logs/
+obs-studio/.config/obs-studio/crashes/
+obs-studio/.config/obs-studio/plugin_config/
+obs-studio/.config/obs-studio/profiler_data/
+obs-studio/.config/obs-studio/updates/
+qbittorrent/.config/qBittorrent/qBittorrent-data.conf
+qbittorrent/.config/qBittorrent/lockfile
+gtk/.config/gtk-3.0/bookmarks
+systemd/.config/systemd/user/*.wants/
+mpv/.config/mpv/watch_later/
+fish/.config/fish/fish_history
+
+# Genel: anahtarlar ve ortam dosyalari hicbir yerde
+*.pem
+*.key
+.env

@@ -1,0 +1,4 @@
+ESP_PATH="/boot"
+KERNEL_CMDLINE[default]+="quiet nowatchdog splash rw root=UUID={{UUID:/}}"
+BOOT_ORDER="*, *lts, *fallback, Snapshots"
+video=DSI-1:panel_orientation=right_side_up

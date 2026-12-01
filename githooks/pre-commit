@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Commit oncesi sir taramasi (repo PUBLIC). backup.sh dahil her commit'te calisir.
+# Kayit: bootstrap.sh -> git config core.hooksPath githooks
+# Yanlis alarmsa ve eminsen: git commit --no-verify
+set -uo pipefail
+
+bad=0
+
+# 1) Dosya adi: secrets arsivine ait olmasi gereken turden dosyalar
+while IFS= read -r f; do
+    case $f in
+    *.pem | *.key | *.p12 | *.pfx | *.kdbx | *.tar.gpg | */id_rsa* | */id_ed25519* | */id_ecdsa* | \
+        .env | */.env | */credentials/* | *sunshine_state.json | */service.json | *cookies.sqlite | \
+        *logins.json | *key4.db | */keyrings/* | *fish_history | *.git-credentials | */.ssh/* | */.gnupg/*)
+        echo "ENGEL (dosya): $f"
+        bad=1
+        ;;
+    esac
+done < <(git diff --cached --name-only --diff-filter=ACMR)
+
+# 2) Icerik: commit'e eklenen satirlarda token/anahtar kaliplari
+hits=$(git diff --cached -U0 --no-color --diff-filter=ACMR | awk '
+    /^\+\+\+ b\// { f = substr($0, 7); next }
+    /^\+/ && !/^\+\+\+/ {
+        l = substr($0, 2)
+        if (l ~ /gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-(ant-|proj-)?[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|xox[baprs]-[A-Za-z0-9-]{10,}|glpat-[A-Za-z0-9_-]{20}|-----BEGIN [A-Z ]*PRIVATE KEY-----/ ||
+            l ~ /SETUVAR [A-Z0-9_]*(TOKEN|KEY|SECRET|PASS)[A-Z0-9_]*:/ ||
+            tolower(l) ~ /(password|passwd|secret|api[_-]?key|access[_-]?token|auth[_-]?token)["'"'"']?[[:space:]]*[=:][[:space:]]*["'"'"']?[A-Za-z0-9\/+_=-]{16,}/)
+            print f ": " substr(l, 1, 60) (length(l) > 60 ? "..." : "")
+    }')
+if [[ -n $hits ]]; then
+    echo "ENGEL (icerik) - token/anahtar/sifre gibi gorunen satirlar:"
+    printf '  %s\n' "$hits"
+    bad=1
+fi
+
+if ((bad)); then
+    echo
+    echo "Commit durduruldu: bu repo PUBLIC. Dosyayi repodan cikar (.gitignore / secrets/paths.txt)"
+    echo "ya da yanlis alarmsa: git commit --no-verify"
+    exit 1
+fi

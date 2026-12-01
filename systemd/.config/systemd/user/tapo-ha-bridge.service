@@ -1,0 +1,16 @@
+[Unit]
+Description=Tapo H100 + P115 bridge for Home Assistant (localhost)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=%h/.config/tapo/ha_bridge.py
+Restart=on-failure
+RestartSec=3
+Environment=TAPO_HUB=192.168.1.112
+Environment=TAPO_BRIDGE_HOST=127.0.0.1
+Environment=TAPO_BRIDGE_PORT=8765
+
+[Install]
+WantedBy=default.target
