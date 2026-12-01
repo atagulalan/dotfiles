@@ -11,14 +11,15 @@
 set -euo pipefail
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$DIR/../lib.sh"
 SRC="$HOME/.local/src/Vencord"
 
 echo "==> Vencord kaynağı"
 if [[ -d $SRC/.git ]]; then
-    git -C "$SRC" pull --ff-only -q
+    retry 3 git -C "$SRC" pull --ff-only -q
 else
     mkdir -p "$(dirname "$SRC")"
-    git clone -q --depth 1 https://github.com/Vendicated/Vencord.git "$SRC"
+    retry 3 git clone -q --depth 1 https://github.com/Vendicated/Vencord.git "$SRC"
 fi
 
 echo "==> xavaDiscordHandler eklentisi"
@@ -27,10 +28,16 @@ rm -rf "$SRC/src/userplugins/xavaDiscordHandler"
 cp -r "$DIR/xavaDiscordHandler" "$SRC/src/userplugins/"
 
 echo "==> Derleme"
-(cd "$SRC" && pnpm install --frozen-lockfile --silent && pnpm build >/dev/null)
+(cd "$SRC" && retry 3 pnpm install --frozen-lockfile --silent && pnpm build >/dev/null)
 
 echo "==> Discord'a enjekte"
 "$DIR/inject.sh"
+# Discord'un baslaticisi uygulamayi (app-<surum>/) ilk acilista indiriyor;
+# hic acilmadiysa enjekte edilecek bir sey yok. discord-launch her acilista
+# yeniden enjekte ettigi icin: bir kez ac-kapat, ikinci acilista Vencord gelir.
+if ! compgen -G "$HOME/.config/discord/app-*/resources" >/dev/null; then
+    post "Discord: bir kez acip kapat (uygulamayi indirsin), sonra tekrar ac; Vencord + Obel temasi ikinci acilista gelir."
+fi
 
 echo "==> Obel teması"
 mkdir -p "$HOME/.config/Vencord/themes" "$HOME/.config/Vencord/settings"
@@ -47,6 +54,11 @@ json.dump(d, open(p, "w"), indent=4)
 EOF
 
 echo "==> GNOME kısayolu Alt+X"
+if ! gsettings list-schemas 2>/dev/null | grep -qx org.gnome.settings-daemon.plugins.media-keys ||
+    [[ -z ${DBUS_SESSION_BUS_ADDRESS:-} ]]; then
+    post "Discord Alt+X kisayolu: GNOME oturumunda ./discord/setup.sh tekrar calistir."
+    exit 0
+fi
 MK=org.gnome.settings-daemon.plugins.media-keys
 KP=/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/discord-mute/
 gsettings set "$MK.custom-keybinding:$KP" name 'Discord mikrofon aç/kapat'

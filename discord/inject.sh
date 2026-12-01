@@ -2,7 +2,7 @@
 # Vencord'u Discord'a enjekte eder (VencordInstaller'ın Linux'ta yaptığının aynısı):
 #   resources/app.asar → _app.asar,  app.asar/ klasörü → Vencord patcher'ını yükler.
 # Discord'un yeni başlatıcısı her güncellemede ~/.config/discord/app-<sürüm>/ açıyor;
-# vencord-reinject.path (systemd user) yeni klasör gelince bunu yeniden çalıştırır.
+# bin/discord-launch her açılışta bunu çalıştırıp yeni klasörü yeniden enjekte eder.
 set -euo pipefail
 
 DIST="${VENCORD_DIST:-$HOME/.local/src/Vencord/dist}"

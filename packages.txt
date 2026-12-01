@@ -32,6 +32,9 @@ github-cli
 docker
 docker-buildx
 docker-compose
+nodejs                     # global node; projeler mise ile (.nvmrc)
+pnpm                       # Vencord derlemesi (discord/setup.sh)
+mise
 nvidia-container-toolkit   # docker NVIDIA runtime (immich CUDA/NVENC)
 meld
 ghex

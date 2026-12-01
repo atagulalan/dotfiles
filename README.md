@@ -9,11 +9,12 @@ curl -fsSL https://raw.githubusercontent.com/atagulalan/dotfiles/main/bootstrap.
 
 Akış:
 
-1. **Başta bütün sorular:** sudo şifresi, opsiyonel bileşenler (zapret,
-   WireGuard, Home Assistant, immich, ollama, sanallaştırma, monochi), onay modu
+1. **Başta bütün sorular:** sudo şifresi, opsiyonel bileşenler (Discord +
+   Vencord, zapret, WireGuard, Home Assistant, immich, ollama, sanallaştırma,
+   monochi), onay modu
    ve secrets arşivi + şifresi (hemen doğrulanır). Sonrası gözetimsiz akar.
 2. **Adımlar bağımlılık sırasıyla:** sistem güncelleme → secrets → paketler →
-   stow → bin/kısayollar → monochi → mise/omf → GNOME → zapret → /etc
+   stow → bin/kısayollar → monochi → mise/omf → GNOME → Discord (`discord/setup.sh`) → zapret → /etc
    (`etc/restore.sh`, sonunda DNS kontrolü) → WireGuard → kullanıcı servisleri
    → docker (`docker/up.sh`) → Zen. Ağ işlemleri tekrar denenir.
    - Başka adımların bağlı olduğu bir adım patlarsa **hemen sorar**: tekrar

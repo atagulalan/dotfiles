@@ -80,8 +80,9 @@ if [[ ${XDG_CURRENT_DESKTOP:-} != *GNOME* ]]; then
 fi
 
 # --- Bilesenler ---
-COMPONENTS=(zapret wireguard homeassistant immich ollama virt monochi)
+COMPONENTS=(discord zapret wireguard homeassistant immich ollama virt monochi)
 declare -A CDESC=(
+    [discord]="Discord + Vencord, Obel temasi, Alt+X mikrofon kisayolu"
     [zapret]="zapret: DPI atlatma (Discord vb.)"
     [wireguard]="WireGuard: iPhone tuneli (anahtar uretir, QR sonda)"
     [homeassistant]="Home Assistant konteyneri + Tapo koprusu"
@@ -171,7 +172,7 @@ echo "${B}Sorular bitti.${N} Bundan sonrasi gozetimsiz akar; sadece engelleyici 
 declare -A ST TITLE
 ORDER=()
 STEP_NO=0
-STEP_TOTAL=14
+STEP_TOTAL=15
 
 # run_step <id> <baslik> <bagimliliklar> <zorunlu 0/1> [bilesen]
 # Adim fonksiyonu s_<id>: 0 = tamam, 99 = ertelendi (elle yapilacak), diger = hata
@@ -317,6 +318,10 @@ s_gnome() {
     ./gnome/restore.sh
 }
 
+s_discord() {
+    ./discord/setup.sh
+}
+
 s_zapret() {
     retry 2 ./etc/zapret/install.sh
 }
@@ -414,6 +419,7 @@ run_step extras "bin, kisayollar, mimeapps" "stow" 0
 run_step monochi "monochi ikon temasi" "stow" 0 monochi
 run_step shell "mise + oh-my-fish" "packages stow" 0
 run_step gnome "GNOME eklentileri + ayarlar" "packages stow" 0
+run_step discord "Discord + Vencord" "packages extras" 0 discord
 run_step zapret "zapret" "packages" 0 zapret
 run_step etc "Sistem ayarlari (/etc, fstab, servisler)" "packages" 1
 run_step wireguard "WireGuard (iPhone)" "etc" 0 wireguard
